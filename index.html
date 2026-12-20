@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《下一頁，我們明天見》創作企劃</title>
+<meta name="claude:search" content="小組共同創作平台，整理改編自《天大好事》的四幕後設童話音樂劇《下一頁，我們明天見》：創作理念、四幕架構、雙線敘事、分場劇本、原創歌詞與音樂設計。成員可點選曲目跳到歌詞、查看旋律在四幕的再現，並匯出全文。風格像夜空與米白紙頁交織的故事書。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f6f1e6,#14182a);--paper2:light-dark(#ede5d3,#1c2136);--ink:light-dark(#1d2238,#ece6d6);--soft:light-dark(#545a6e,#b4b1a6);--navy:#1b2547;--navy2:#111a36;--green:light-dark(#2f4a3c,#8fb59c);--gold:light-dark(#9c7d3c,#d2b673);--goldf:#c9ac66;--line:light-dark(#d8ceb7,#2e3550);--draft:light-dark(#f3e6c4,#3a3220);--todo:light-dark(#dfe8e0,#203229);--a1:#b8893a;--a2:#2b4a8a;--a3:#4f6b5e;--a4:#a8743c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.25;margin:0}
+h2{font-size:clamp(28px,4.2vw,42px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section.band{padding:64px 0;border-top:1px solid var(--line)}
+.kicker{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:6px}
+.lead{color:var(--soft);max-width:68ch;margin:10px 0 28px}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px}
+.btn:hover{border-color:var(--gold)}.btn.pri{background:var(--navy);color:#f6f1e6;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--goldf);outline-offset:2px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+.t-set{background:var(--navy);color:#f6f1e6}.t-draft{background:var(--draft);color:light-dark(#6d531c,#e6cf91);border:1px dashed var(--gold)}.t-prop{background:light-dark(#efe3f2,#3a2540);color:light-dark(#6b3a7a,#e2c4ea);border:1px dashed light-dark(#9a5aa8,#c79ad3)}
+.t-todo{background:var(--todo);color:var(--green);border:1px dashed var(--green)}
+textarea{width:100%;min-height:88px;font:16px/1.6 inherit;font-family:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:light-dark(#fffdf8,#10142280);color:var(--ink);resize:vertical}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:light-dark(#f6f1e6f0,#14182af0);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px}
+.docbtn{display:inline-flex;align-items:center;text-decoration:none;background:var(--navy);color:#f6f1e6!important;border-color:var(--navy);font-weight:700;margin-right:-6px}
+nav.top .brand{font-family:"Noto Serif TC",serif;font-weight:900;white-space:nowrap;padding:12px 0}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.top .links a{flex:none;padding:12px 10px;color:var(--ink);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+nav.top .links a:hover,nav.top .links a.on{border-color:var(--gold);color:var(--gold)}
+nav.top .links a b{color:var(--gold);margin-right:4px;font-weight:700}
+
+@media(max-width:700px){nav.top .brand{display:none}nav.top .links{mask-image:linear-gradient(90deg,#000 85%,transparent)}nav.top .links a{padding:12px 8px;font-size:14px}#openExport{padding:6px 12px}}
+</style>
+<nav class="top" aria-label="主要導覽"><div class="wrap">
+  <div class="brand">下一頁，我們明天見</div>
+  <div class="links" id="navlinks">
+    <a href="#overview"><b>01</b>故事概述</a>
+    <a href="#concept"><b>02</b>創作理念</a>
+    <a href="#structure"><b>03</b>四幕架構</a>
+    <a href="#narrative"><b>04</b>雙線敘事</a>
+    <a href="#play"><b>05</b>全劇動畫</a>
+    <a href="#script"><b>06</b>分幕劇本</a>
+    <a href="#music"><b>07</b>音樂與歌詞</a>
+    <a href="#symbol"><b>08</b>象徵與呼應</a>
+  </div>
+  <a class="btn docbtn" href="https://docs.google.com/document/d/1z0vet4oy_GypM9_SiTnjEkkYLQ-U7EeRbEBVyr-5VAc/edit?usp=drivesdk" target="_blank" rel="noopener" style="flex:none">劇本共編</a>
+  <button class="btn" id="openExport" style="flex:none">匯出</button>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(ellipse at 70% 30%,#2a3a6e 0%,var(--navy) 45%,var(--navy2) 100%);color:#f3ecda;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;min-height:min(78vh,620px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;letter-spacing:.02em;line-height:1.08}
+.hero h1 small{display:block;font-size:.36em;font-weight:500;color:var(--goldf);margin-top:14px;letter-spacing:.06em}
+.hero p{color:#cfc8b6;max-width:46ch;font-size:17px}
+.hero .status{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero .status span{border:1px solid #c9ac6688;border-radius:999px;padding:3px 12px;font-size:14px;color:#e8dcba}
+.hero svg{width:100%;height:auto;max-height:480px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#d8d0bc;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero svg{max-height:300px;order:-1}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes tw{0%,100%{opacity:.9}50%{opacity:.25}}
+.eyelid{transform-origin:260px 215px;animation:blink 6s infinite}
+.star{animation:tw 3.5s infinite}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker" style="color:var(--goldf)">劇場遊戲期末展演－繪聲繪影・小組共同創作平台</div>
+      <h1>下一頁，<br>我們明天見<small>改編自《天大好事》的後設童話音樂劇</small></h1>
+      <p>一齣關於閱讀、夢境、童心與時間的四幕音樂劇。這個頁面整理創作理念、劇本初稿、原創歌詞與音樂設計，讓編劇、演員與作曲的同學在同一份藍圖上討論、排練。</p>
+      <div class="status"><span>目前階段：創作討論中，尚未定稿</span><span>形式：四幕音樂劇・約 5 分鐘</span><span>劇名：暫定</span></div>
+      <p style="margin:18px 0 0"><a href="https://docs.google.com/document/d/1z0vet4oy_GypM9_SiTnjEkkYLQ-U7EeRbEBVyr-5VAc/edit?usp=drivesdk" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:10px;background:#c9ac66;color:#1b2547;font-weight:700;text-decoration:none">開啟劇本共編文件（Google 文件）→</a></p>
+      <div class="legend">內容標示：<span class="tag t-set">故事設定</span><span class="tag t-prop">創作提案</span><span class="tag t-draft">創作初稿</span><span class="tag t-todo">待小組討論</span></div>
+    </div>
+    <svg viewBox="0 0 520 440" role="img" aria-label="夜空中的一雙眼睛俯看一本打開的故事書與書頁上的小王國">
+      <g fill="#f3e3b0">
+        <circle class="star" cx="60" cy="60" r="2"/><circle class="star" cx="140" cy="30" r="1.5" style="animation-delay:1s"/><circle class="star" cx="420" cy="50" r="2"/><circle class="star" cx="480" cy="120" r="1.4" style="animation-delay:2s"/><circle class="star" cx="30" cy="180" r="1.5" style="animation-delay:.5s"/><circle class="star" cx="350" cy="25" r="1.2"/><circle class="star" cx="500" cy="230" r="1.8" style="animation-delay:1.5s"/><circle class="star" cx="95" cy="120" r="1.1"/>
+      </g>
+      <path d="M392 88a26 26 0 1 0 22 40a22 22 0 1 1-22-40z" fill="#d9c387" opacity=".85"/>
+      <g class="eyelid">
+        <path d="M120 215 Q260 110 400 215 Q260 320 120 215Z" fill="#f6f1e6" opacity=".95"/>
+        <circle cx="260" cy="215" r="58" fill="#2d4f8f"/><circle cx="260" cy="215" r="58" fill="none" stroke="#c9ac66" stroke-width="4"/>
+        <circle cx="260" cy="215" r="27" fill="#0d1430"/>
+        <circle cx="240" cy="196" r="11" fill="#fff"/><circle cx="279" cy="236" r="5" fill="#fff" opacity=".8"/>
+        <path d="M120 215 Q260 110 400 215" fill="none" stroke="#c9ac66" stroke-width="3"/>
+      </g>
+      <g>
+        <path d="M90 400 Q175 368 260 392 Q345 368 430 400 L430 418 Q345 388 260 412 Q175 388 90 418Z" fill="#c9ac66"/>
+        <path d="M100 396 Q180 360 258 386 L258 404 Q180 380 100 410Z" fill="#f6f1e6"/>
+        <path d="M262 386 Q340 360 420 396 L420 410 Q340 380 262 404Z" fill="#ede5d3"/>
+        <path d="M150 386 l10-22 l10 22z M176 382 l0-14 l12 0 l0 14z M200 384 l8-28 l8 28z" fill="#2f4a3c"/>
+        <path d="M300 380 q8-20 20-4 q10-14 18 4z" fill="#2f4a3c"/>
+        <circle cx="352" cy="378" r="4" fill="#9c7d3c"/><path d="M349 382 l6 0 l-1 10 l-4 0z" fill="#9c7d3c"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.ov{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:26px}
+.facts div{background:var(--paper);padding:14px 16px}.facts dt{font-size:13px;color:var(--soft)}.facts dd{margin:2px 0 0;font-weight:700;font-family:"Noto Serif TC",serif;font-size:18px}
+.src{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;margin-bottom:22px;background:var(--paper)}.src h3{font-size:18px;margin-bottom:8px}.src dl{margin:0;display:grid;gap:6px}.src dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px}.src dt{color:var(--soft);font-size:14px}.src dd{margin:0}
+@media(max-width:420px){.src dl div{grid-template-columns:1fr;gap:0}}
+.question{background:var(--navy);color:#f3ecda;border-radius:12px;padding:26px 28px;font-family:"Noto Serif TC",serif;font-size:clamp(20px,2.4vw,26px);line-height:1.5;position:relative}
+.question small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--goldf);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 14px;border-radius:999px;background:var(--paper2);font-size:15px}
+.sidebox h3{font-size:19px;margin:22px 0 10px}.sidebox h3:first-child{margin-top:0}
+.chars li{padding:8px 0;border-bottom:1px dashed var(--line);list-style:none}.chars{padding:0;margin:0}
+@media(max-width:820px){.ov{grid-template-columns:1fr}}
+</style>
+<section class="band" id="overview"><div class="wrap">
+  <div class="kicker">01｜故事概述 Story Overview</div>
+  <h2>長大以後，還能保有那雙好奇的眼睛嗎？</h2>
+  <p class="lead">以下內容皆為已確立的<span class="tag t-set">故事設定</span>，改動前請先經小組討論。</p>
+  <div class="ov">
+    <div>
+      <dl class="facts">
+        <div><dt>故事底本</dt><dd>《天大好事》</dd></div>
+        <div><dt>故事形式</dt><dd>四幕音樂劇（約 5 分鐘）</dd></div>
+        <div><dt>故事類型</dt><dd>後設童話・奇幻・成長・親情</dd></div>
+        <div><dt>核心主題</dt><dd>閱讀・想像力・童心・成長・希望</dd></div>
+        <div><dt>敘事手法</dt><dd>後設敘事 ＋ 雙線敘事：現實世界 × 奇幻王國</dd></div>
+        <div><dt>核心意象</dt><dd>故事書・天空中的眼睛・下一頁／下一夜</dd></div>
+      </dl>
+      <div class="src">
+        <h3>參考文本資訊</h3>
+        <dl>
+          <div><dt>書名</dt><dd><i>The Great Good Thing</i>（中譯《天大好事》）</dd></div>
+          <div><dt>作者</dt><dd>羅德里克・湯利（Roderick Townley），美國作家</dd></div>
+          <div><dt>出版社與系列</dt><dd>Atheneum Books for Young Readers（Simon &amp; Schuster 旗下），《Sylvie Cycle》首作</dd></div>
+          <div><dt>初版</dt><dd>2001 年 5 月</dd></div>
+          <div><dt>類型</dt><dd>後設奇幻青少年小說</dd></div>
+          <div><dt>原著主角</dt><dd>住在故事書裡的 12 歲公主 Sylvie（本劇沿用為「西維公主」）</dd></div>
+          <div><dt>書中書</dt><dd>原著裡 Sylvie 住的書與小說同名；本劇中男孩讀的書也叫《天大好事》</dd></div>
+        </dl>
+      </div>
+      <div class="question"><small>核心問題</small>長大以後，我們是否還能保有一顆對世界充滿好奇、願意想像，也願意冒險的心？</div>
+      <h3 style="font-size:19px;margin:26px 0 8px">故事簡介</h3>
+      <p style="margin:0">書中的西維公主每天都在經歷經典童話裡的冒險，卻從來沒有走出童話之外。直到現實世界的小男孩翻開故事書，王國的天空出現一雙眼睛，讀者成了她真正無法預料的大冒險。故事透過奇幻王國與現實世界的交會，描繪小男孩從童年、求學到成年，逐漸失去好奇心與想像力，最終藉由自己的兒子重新尋回閱讀的樂趣、冒險的勇氣與對生命的期待。最後，故事書被遞向台下：觀眾也可能是王國的下一位讀者。</p>
+    </div>
+    <div class="sidebox">
+      <h3>主要角色</h3>
+      <ul class="chars">
+        <li><b>西維公主</b>　沿用原著主角 Sylvie 的名字；熱愛冒險，住在故事書《天大好事》裡</li>
+        <li><b>王國村民</b>　與西維一起生活、冒險</li>
+        <li><b>小男孩</b>　剛學會閱讀的第一位讀者</li>
+        <li><b>長大後的小男孩（爸爸）</b>　在現實中失去冒險之心</li>
+        <li><b>爸爸的兒子</b>　重新翻開故事書的新讀者</li>
+      </ul>
+      <p style="font-size:14px;color:var(--soft);margin:8px 0 0">角色姓名：<span class="tag t-todo">待小組討論</span></p>
+      <h3>故事空間</h3>
+      <div class="chips"><span>奇幻王國</span><span>現實世界</span><span>夢境</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#concept{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#f3ecda;border-top:0}
+#concept .kicker{color:var(--goldf)}#concept .lead{color:#cfc8b6}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.tri div{border:1px solid #c9ac6655;border-radius:12px;padding:20px;background:#ffffff0a}
+.tri b{display:block;font-family:"Noto Serif TC",serif;font-size:28px;color:var(--goldf);margin-bottom:6px}
+.tri small{display:block;font-size:13px;color:#b9b2a0;margin-bottom:6px}
+.tri p{margin:0;font-size:15px;color:#e8e1cf}
+.pun{text-align:center;margin:-14px 0 34px;color:#d8cfb6;font-size:15px}
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.cg h3{font-size:22px;margin-bottom:10px;color:#f6f1e6}.cg h3 small{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:#b9b2a0;font-weight:400;margin-left:6px}
+.cg p{color:#ddd5c1;margin:0 0 12px}
+.core{border-left:4px solid var(--goldf);padding:14px 18px;margin:16px 0;font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.2vw,22px);line-height:1.6;color:#fff;background:#ffffff0d;border-radius:0 10px 10px 0}
+.adv{display:grid;gap:12px}
+.adv div{background:#f6f1e6;color:#1d2238;border-radius:12px;padding:16px 18px}
+.adv b{font-family:"Noto Serif TC",serif;font-size:18px;display:block;margin-bottom:4px}
+.adv p{color:#454a5c;margin:0;font-size:15px}
+.meta-end{margin-top:30px;border:1px dashed #c9ac66aa;border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.meta-end q{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3vw,30px);color:var(--goldf);quotes:"「" "」"}
+.meta-end p{margin:0;color:#ddd5c1;font-size:15px}
+@media(max-width:820px){.tri,.cg{grid-template-columns:1fr}.meta-end{grid-template-columns:1fr}}
+</style>
+<section class="band" id="concept"><div class="wrap">
+  <div class="kicker">02｜創作理念 Concept</div>
+  <h2>西維經歷過所有童話冒險，卻從沒走出童話之外</h2>
+  <p class="lead"><span class="tag t-prop">創作提案</span>　以下為小組新加入的創作構想，供討論後確認。</p>
+  <div class="tri">
+    <div><small>書中的世界</small><b>下一頁</b><p>閱讀、書中的世界、未知的故事。</p></div>
+    <div><small>夢中的世界</small><b>下一夜</b><p>想像力、夢境、跨越現實的相遇。</p></div>
+    <div><small>未來的約定</small><b>明天見</b><p>友誼的約定、時間的流逝，以及對未來的期待。</p></div>
+  </div>
+  <p class="pun">「下一頁」與「下一夜」的諧音雙關，是全劇的文字意象，也是音樂動機。</p>
+  <div class="cg">
+    <div>
+      <h3>後設童話<small>Metafictional Fairy Tale</small></h3>
+      <p>本劇具有後設敘事（Metafiction）的特質。故事中的角色生活在一本故事書裡，而現實世界的讀者可以透過閱讀及夢境，與書中的角色產生互動。</p>
+      <p>第一幕的西維每天經歷各種經典童話冒險。這些冒險雖然精彩，卻有既定的情節與結局。日復一日，她逐漸失去對冒險的期待。直到小男孩翻開故事書，王國的天空出現一雙眼睛，西維才第一次遇見原有故事情節之外的事件。</p>
+      <div class="core">西維已經經歷過所有童話裡的冒險，卻從來沒有探索過童話之外的世界。</div>
+      <p>讀者的出現，成為她真正無法預料的大冒險。</p>
+    </div>
+    <div>
+      <h3>互文性<small>Intertextuality</small></h3>
+      <p>第一幕借用觀眾熟悉的經典童話與傳說，讓觀眾透過既有的故事經驗，迅速理解舞臺上的冒險情境。</p>
+      <div class="adv">
+        <div><b>冒險一：石中劍</b><p>村民輪流拔劍，使盡全力卻無法拔出。西維自信地走上前，輕鬆拔出寶劍，村民歡呼。</p></div>
+        <div><b>冒險二：傑克與魔豆</b><p>西維爬上魔豆藤蔓，遇見巨人，透過閃躲、奔跑及誇張的肢體動作，最後帶著金蛋回到王國。</p></div>
+      </div>
+      <p style="margin-top:12px">兩個冒險以歌唱及舞蹈快速呈現，不需完整重述原始童話。對一般童話主角而言，這些都是一生難得的奇遇；對西維而言，卻只是每天的例行公事。這個反差營造喜劇效果，也為後續的疲乏感鋪陳。</p>
+    </div>
+  </div>
+  <div class="meta-end"><q>那麼，你的下一頁呢？</q><p><b style="color:#f6f1e6">後設結尾</b>：全體唱完終曲、音樂停止後，兒子拿著故事書走向舞臺前方，面向觀眾提問，接著翻開書本，全體定格，燈光熄滅。台下觀眾也進入後設敘事的結構之中，可能成為奇幻王國的下一位讀者，故事因此具有開放式結局。</p></div>
+</div></section>
+
+<style>
+#structure{background:var(--paper2)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.act{border-radius:12px;padding:20px;color:#f8f3e6;display:flex;flex-direction:column;gap:10px;position:relative}
+.act .no{font-family:"Noto Serif TC",serif;font-size:14px;opacity:.85}
+.act h3{font-size:22px}
+.act .phase{position:absolute;top:14px;right:16px;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;opacity:.35}
+.act p{margin:0;font-size:15px;line-height:1.65;color:#f1ead8}
+.act details summary{cursor:pointer;font-size:14px;color:#fff;opacity:.9;min-height:32px}
+.act .copy{margin-top:auto;background:#ffffff1f;color:#fff;border:1px solid #ffffff55;min-height:40px;font-size:14px;border-radius:8px}
+.act .copy:hover{background:#ffffff33}
+.a1{background:linear-gradient(160deg,#c3954a,#8d6627)}.a2{background:linear-gradient(160deg,#2f4f92,#1b2547)}.a3{background:linear-gradient(160deg,#5e7a6d,#34473f)}.a4{background:linear-gradient(160deg,#b98445,#2b3c6e)}
+.arrowrow{display:none}
+.timebox{margin-top:28px;background:var(--paper);border-radius:12px;padding:20px;border:1px solid var(--line)}
+.timebox h3{font-size:19px;margin-bottom:12px}
+.tb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.tb .tr{height:26px;background:var(--paper2);border-radius:6px;overflow:hidden}.tb .tr i{display:block;height:100%;border-radius:6px}
+.tb .sec{text-align:end;font-variant-numeric:tabular-nums;color:var(--soft)}
+.tnote{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.act .asong{font-size:14px;color:#fff;text-decoration:none;border-top:1px solid #ffffff33;padding-top:8px}.act .asong:hover{text-decoration:underline}
+.cmp{width:100%;border-collapse:collapse;background:var(--paper);border-radius:10px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{background:var(--navy);color:#f3ecda;font-family:"Noto Serif TC",serif;font-weight:700}
+.cmp td:first-child{font-weight:700;white-space:nowrap;font-family:"Noto Serif TC",serif}
+@media(max-width:900px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.timeline{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft);font-weight:400}.stack td:empty{display:none}.stack td[data-l=""]{padding-inline-start:0;font-size:16px}.stack td[data-l=""]::before{display:none}}
+</style>
+<section class="band" id="structure"><div class="wrap">
+  <div class="kicker">03｜四幕故事架構 Story Structure</div>
+  <h2>起、承、轉、合：一本書被打開兩次，一首歌被唱了兩代</h2>
+  <p class="lead">四幕各用一種色調標示情緒：暖金的日常、深藍的星空奇遇、灰綠的遺忘，以及金藍交會的黎明。每幕皆可一鍵複製大綱。</p>
+  <div class="timeline" id="timeline"></div>
+  <div class="scroll"><table class="cmp stack" id="cmpTable">
+    <thead><tr><th>幕次</th><th>主要場景</th><th>核心事件</th><th>主要衝突</th><th>情緒變化</th><th>敘事功能</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="timebox">
+    <h3>演出時間分配（全劇約 5 分鐘） <span class="tag t-prop">創作提案</span></h3>
+    <div id="tbars"></div>
+    <p class="tnote">歌曲須承擔部分敘事、角色對話與情緒表達，不在五分鐘之外另加完整歌曲。目前歌詞為完整創作素材，實際演唱段落依旋律、編舞與排練時間再選定。</p>
+  </div>
+</div></section>
+
+<style>
+.lanes{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.lanes .hd{padding:10px 12px;font-family:"Noto Serif TC",serif;font-weight:700;color:#fff;font-size:15px}
+.lanes .lab{padding:14px 12px;font-weight:700;font-size:15px;background:var(--paper2);display:flex;align-items:center;border-top:1px solid var(--line)}
+.lanes .cell{padding:12px;border-top:1px solid var(--line);border-left:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.node{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px}
+.real .node{border-left:4px solid var(--navy)}.king .node{border-left:4px solid var(--green)}
+.cross .cell{background:light-dark(#faf4e3,#1a1f33)}
+.xp{display:flex;gap:8px;align-items:flex-start;font-size:14px;width:100%}
+.xp b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}.lanes .hd.blank,.lanes .lab{display:none}.lanes .cell{border-left:0}.lanes .cell::before{content:attr(data-l);display:block;width:100%;font-size:13px;color:var(--soft);font-weight:700}
+.lanes{display:flex;flex-direction:column}.lanes .cell:has(.dash){display:none}}
+.dash{color:var(--soft);font-size:13px}
+.curvebox{margin-top:40px;background:var(--navy);border-radius:12px;padding:22px 20px 16px;color:#f3ecda}
+#cinfo{margin:8px 0 0;font-size:15px;color:#f3ecda;min-height:3.2em;line-height:1.6}#cinfo b{color:var(--goldf)}#curve .hit{cursor:pointer}#curve .hit:hover circle.dotc,#curve .hit.on circle.dotc{fill:#c9ac66}
+.curvebox h3{font-size:22px}.curvebox .note{font-size:13px;color:#bfb8a5;margin:4px 0 10px}
+#curve{width:100%;height:320px;display:block}
+</style>
+<section class="band" id="narrative"><div class="wrap">
+  <div class="kicker">04｜雙線敘事與情緒曲線 Narrative Design</div>
+  <h2>兩條線並行，在五個時刻交會</h2>
+  <p class="lead">上方是現實世界，下方是奇幻王國，中間金色圓點標出兩個世界真正相遇或斷線的時刻。每一場在舞臺上怎麼演，可以看下一區的全劇動畫。</p>
+  <div class="lanes" id="lanes"></div>
+  <div class="curvebox">
+    <h3>故事情緒曲線</h3>
+    <p class="note">依劇情推進繪製：第二幕的共同冒險是前半段的高點；第三幕男孩遺忘故事、王國漫長等待，情緒一路下滑；第四幕初爸爸失去冒險之心為最低點，兒子翻開故事書後回升，最後的重逢為情緒高潮。</p>
+    <svg id="curve" role="img" aria-label="十一場次的情緒起伏示意曲線"></svg>
+    <p id="cinfo" aria-live="polite">點選曲線上的圓點，查看該場劇情。</p>
+  </div>
+</div></section>
+
+<style>
+#play{background:var(--navy2);color:#f3ecda}
+#play .kicker{color:var(--goldf)}#play .lead{color:#cfc8b6}
+.pl{border-radius:14px;overflow:hidden;background:#0b1024;border:1px solid #2a335a}
+#pstage{display:block;width:100%;height:auto;background:#10172f;touch-action:pan-y}
+#pstage .t{transition:transform 1s ease,opacity .8s ease}
+#pstage .o{transition:opacity .8s ease}
+#pstage .an{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes phop{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@keyframes prun{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,-8px)}75%{transform:translate(5px,-8px)}}
+@keyframes pshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pdroop{from{transform:rotate(0)}to{transform:rotate(-7deg)}}
+@keyframes plook{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pclimb{0%,100%{transform:translateY(-90px)}50%{transform:translateY(-120px)}}
+@keyframes pwave{from{transform:rotate(-20deg)}to{transform:rotate(-140deg)}}
+@keyframes pblink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes pboom{0%,100%{transform:translate(0,0);opacity:1}50%{transform:translate(4px,3px);opacity:.6}}
+@keyframes pflash{0%{opacity:.85}100%{opacity:0}}
+@keyframes pdn{0%,100%{opacity:0}50%{opacity:.55}}
+@keyframes pfall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(0,0) rotate(200deg)}}
+@keyframes pgrow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@keyframes ppulse{0%,100%{opacity:.4}50%{opacity:1}}
+.pcap{padding:16px 20px;display:grid;gap:8px;min-height:150px}
+.pcap .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:#cfc8b6}
+.pcap .hd b{font-family:"Noto Serif TC",serif;font-size:19px;color:#f6f1e6}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.b2{background:#c9ac66;color:#1b2547}.b1{background:#ffffff1f;color:#e8dcba}.bd{background:#6b5aa8;color:#fff}
+.pcap .line{font-size:17px;line-height:1.75;color:#f3ecda}
+.pcap .line .sd{color:#b9b2a0}
+.pcap .line .who{display:inline-block;font-weight:700;color:#1b2547;background:#f3e3b0;border-radius:5px;padding:0 6px;margin-right:6px}
+.pcap .line .who.nar{background:#e48ad8}
+.pcap .line .ly{display:block;font-weight:700;font-style:italic;font-family:"Noto Serif TC",serif;margin-top:4px}
+.pbar{height:4px;background:#ffffff1a}.pbar i{display:block;height:100%;width:0;background:#c9ac66;transition:width .3s}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-top:1px solid #2a335a}
+.pctl .btn{background:#1b2547;color:#f3ecda;border-color:#3a4677}
+.pctl .btn.pri{background:#c9ac66;color:#1b2547;border-color:#c9ac66;font-weight:700}
+.pctl label{display:flex;gap:6px;align-items:center;font-size:14px;color:#cfc8b6;min-height:44px;margin-left:auto}
+.pctl input{width:18px;height:18px;accent-color:#c9ac66}
+.psc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.psc .ac{font-size:13px;color:#b9b2a0;margin-bottom:4px;font-weight:700}
+.psc button{display:flex;width:100%;gap:6px;align-items:center;justify-content:space-between;text-align:left;min-height:44px;margin-bottom:6px;padding:6px 10px;border-radius:8px;border:1px solid #2a335a;background:#141b38;color:#e8e1cf;font-size:14px}
+.psc button[aria-current=true]{border-color:#c9ac66;background:#26305a;color:#fff}
+.psc .badge{flex:none}
+.pkey{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#b9b2a0;margin-top:12px}
+@media(max-width:760px){.psc{grid-template-columns:repeat(2,minmax(0,1fr))}.pctl label{margin-left:0}}
+.plist{display:none}
+@media(min-width:900px){.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"stage cap" "bar cap" "ctl cap"}
+#pstage{grid-area:stage}.pbar{grid-area:bar}.pctl{grid-area:ctl}
+.pcap{grid-area:cap;border-left:1px solid #2a335a;grid-template-rows:auto 1fr;min-height:0;padding:14px 0 0;position:relative}
+.pcap .hd{padding:0 18px}.pcap .line{display:none}
+.plist{display:block;position:absolute;inset:52px 0 0 0;overflow:auto;padding:4px 18px 16px;scroll-behavior:smooth}
+.plist p{margin:0;padding:6px 10px;border-radius:8px;line-height:1.65;font-size:15px;color:#a9a294;cursor:pointer;border-left:3px solid transparent}
+.plist p:hover{background:#ffffff0d}
+.plist p.on{background:#26305a;color:#fff;border-left-color:#c9ac66}
+.plist .who{font-weight:700;color:#e8cf8e}.plist .who.nar{color:#e48ad8}
+.plist .ly{display:block;font-weight:700;font-style:italic;font-family:"Noto Serif TC",serif}
+.plist .sd{font-size:14px}}
+</style>
+<section class="band" id="play"><div class="wrap">
+  <div class="kicker">05｜全劇動畫預覽 Animated Run-through</div>
+  <h2>從第一句看到最後一句</h2>
+  <p class="lead">依照目前的劇本初稿，逐句呈現十一場的走位、道具與燈光，下方同步顯示台詞與歌詞。左右分區同時演出的場次標有<span class="badge b2">雙區</span>，夢境場次標有<span class="badge bd">夢境</span>。人物以簡單形狀表示，只是走位示意。</p>
+  <div class="pl">
+    <svg id="pstage" viewBox="0 0 800 420" role="img" aria-label="全劇逐句動畫舞臺"></svg>
+    <div class="pbar"><i id="pbar"></i></div>
+    <div class="pcap"><div class="hd" id="phd"></div><div class="line" id="pline" aria-live="polite"></div><div class="plist" id="plist" aria-label="本場劇本，點一句可跳到該句"></div></div>
+    <div class="pctl">
+      <button class="btn" id="pprev" aria-label="上一句">◀ 上一句</button>
+      <button class="btn pri" id="pplay">▶ 播放</button>
+      <button class="btn" id="pnext" aria-label="下一句">下一句 ▶</button>
+      <label><input type="checkbox" id="pcont" checked>播完自動接下一場</label>
+    </div>
+  </div>
+  <div class="psc" id="psc"></div>
+  <div class="pkey"><span>♪ 正在唱</span><span>… 正在說</span><span>金框：雙區同臺</span><span>可按左右方向鍵或在手機上左右滑動切換句子</span></div>
+</div></section>
+
+<style>
+#script{background:var(--paper2)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+.tabs button{flex:none;min-height:48px;padding:8px 18px;border-radius:10px;border:2px solid transparent;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC",serif;font-weight:700;font-size:16px}
+.tabs button[aria-selected=true]{color:#fff;border-color:transparent}
+.tabs button[data-a="1"][aria-selected=true]{background:var(--a1)}.tabs button[data-a="2"][aria-selected=true]{background:var(--a2)}.tabs button[data-a="3"][aria-selected=true]{background:var(--a3)}.tabs button[data-a="4"][aria-selected=true]{background:var(--a4)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar .hint{font-size:14px;color:var(--soft);margin-left:auto}
+.scene{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;border-left:6px solid var(--ac,var(--gold))}
+.scene>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.scene>summary::-webkit-details-marker{display:none}
+.scene>summary h3{font-size:20px;flex:1 1 220px}
+.scene>summary .sn{font-size:13px;color:var(--soft);font-weight:700;white-space:nowrap}
+.scene>summary::after{content:"＋";font-size:20px;color:var(--gold)}
+.scene[open]>summary::after{content:"－"}
+.scene .body{padding:0 20px 20px}.songs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.songchip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--navy);color:#f6f1e6;text-decoration:none;font-size:14px}.songchip:hover{background:#2b4a8a}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-size:14px;color:var(--soft)}
+.f{border-top:1px solid var(--line);padding-top:10px}
+.f.full{grid-column:1/-1}
+.f h4{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--soft);margin-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.f p{margin:0}
+.box-draft{background:var(--draft);border:1px dashed var(--gold);border-radius:8px;padding:10px 14px}
+.box-todo{background:var(--todo);border:1px dashed var(--green);border-radius:8px;padding:10px 14px}
+.box-todo ul,.box-draft ul{margin:0;padding-left:1.2em}
+.dl{margin:0;padding:0;list-style:none}.dl li{padding:3px 0}.dl b{color:var(--gold)}
+.dl li.orig{font-weight:500}
+.script{border-top:1px solid var(--line);padding-top:6px}.script p{margin:6px 0}.script .sd{color:var(--soft)}.script .ln b{color:var(--gold)}.script .ln b.nar{color:#b0479e}.script .lyr{font-weight:700;font-style:italic;font-family:"Noto Serif TC",serif;margin:2px 0 8px 1.6em;line-height:1.8}.toanim{margin:10px 0 0}.toanim a{color:var(--gold);font-weight:700}.script .tag{display:none}
+.saved{font-size:12px;color:var(--green);margin-left:auto}
+@media(max-width:700px){.scene .body{grid-template-columns:1fr}}
+</style>
+<section class="band" id="script"><div class="wrap">
+  <div class="kicker">06｜分幕劇本發展 Script Development</div>
+  <h2>十一場暫定場次，邊寫邊討論</h2>
+  <p style="margin:10px 0 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="tag t-draft">創作初稿</span><a href="https://docs.google.com/document/d/1z0vet4oy_GypM9_SiTnjEkkYLQ-U7EeRbEBVyr-5VAc/edit?usp=drivesdk" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">到 Google 文件共同編修劇本 →</a></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="toolbar">
+    <button class="btn" id="expandAll">全部展開</button>
+    <button class="btn" id="collapseAll">全部收合</button>
+  </div>
+  <div id="scenes"></div>
+</div></section>
+
+<style>
+#music .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.theme{border-radius:12px;padding:20px;color:#f6f1e6}
+.theme.A{background:linear-gradient(150deg,#c3954a,#8d6627)}.theme.B{background:linear-gradient(150deg,#2f4f92,#1b2547)}
+.theme b{font-family:"Noto Serif TC",serif;font-size:22px;display:block}.theme .lt{font-size:13px;opacity:.85}
+.theme dl{margin:10px 0 0;display:grid;gap:4px;font-size:15px}.theme dt{display:inline;opacity:.8}.theme dd{display:inline;margin:0}
+.flow{display:grid;grid-template-columns:7em repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--paper)}
+.flow>div{padding:10px 12px;border-top:1px solid var(--line);border-left:1px dashed var(--line);font-size:15px}
+.flow .fh{color:#fff;font-family:"Noto Serif TC",serif;font-weight:700;border-top:0}
+.flow .fl{font-weight:700;background:var(--paper2);border-left:0}
+.flow .fA{background:light-dark(#f6ecd6,#2e2716)}.flow .fB{background:light-dark(#e3e9f4,#18213a)}
+.flow .key{outline:3px solid var(--gold);outline-offset:-3px}
+.flow a{color:inherit}
+.fnote{font-size:14px;color:var(--soft);margin:0 0 34px}
+.words{display:grid;grid-template-columns:6em repeat(4,minmax(0,1fr));gap:6px;margin-bottom:36px}
+.words>div{padding:10px;border-radius:8px;font-size:15px;background:var(--paper2)}
+.words .wh{background:none;font-family:"Noto Serif TC",serif;font-weight:700;text-align:center;padding:4px}
+.words .wl{background:var(--navy);color:#f3e3b0;font-family:"Noto Serif TC",serif;font-weight:700;display:grid;place-items:center;font-size:17px}
+.words .em{background:none;border:1px dashed var(--line);color:var(--soft);font-size:14px}
+.words .c1{background:light-dark(#f4e7cb,#33291a)}.words .c2{background:light-dark(#dde6f5,#1b2640)}.words .c3{background:light-dark(#dfe6e2,#1f2b26)}.words .c4{background:light-dark(#f2e1cc,#352718)}
+.song{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;border-left:6px solid var(--sc);scroll-margin-top:80px}
+.song>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.song>summary::-webkit-details-marker{display:none}.song>summary::after{content:"＋";margin-left:auto;color:var(--gold);font-size:20px}.song[open]>summary::after{content:"－"}
+.song h3{font-size:21px}.song .k{font-size:13px;color:var(--soft)}
+.song .th{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}.th.A{background:#a77b33}.th.B{background:#2b4a8a}
+.song .sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:0 20px 20px}
+.song dl{margin:0;display:grid;gap:12px;align-content:start;font-size:15px}.song dt{font-size:13px;color:var(--soft)}.song dd{margin:0}
+.song dd a{color:var(--gold);font-weight:700;margin-right:8px}
+.lyr{background:light-dark(#fffdf7,#151a2c);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.lyr .who{display:inline-block;font-size:13px;font-weight:700;color:#fff;border-radius:6px;padding:1px 8px;margin:10px 0 4px}
+.lyr .who:first-child{margin-top:0}
+.lyr .ln{white-space:pre-line;border-left:3px solid var(--rc);padding-left:10px;font-size:16px;line-height:1.8;font-family:"Noto Serif TC",serif}
+.lyr .dir{font-style:italic;color:var(--soft);font-size:14px;margin:10px 0;white-space:pre-line}
+.lyr .who.grp{background:linear-gradient(90deg,#b8893a,#2b4a8a)!important}
+.rolekey{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin:0 0 16px}.rolekey span{display:inline-flex;align-items:center;gap:5px}.rolekey i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.todo2{background:var(--todo);border:1px dashed var(--green);border-radius:12px;padding:18px 22px;margin-top:30px}
+.todo2 h3{font-size:20px;margin-bottom:8px;color:var(--green)}.todo2 ul{margin:0;padding-left:1.2em}.todo2 li{margin:4px 0}
+@media(max-width:820px){#music .themes,.song .sb{grid-template-columns:1fr}}
+@media(max-width:760px){.flow{display:flex;flex-direction:column}.flow .fh.blank{display:none}.flow>div{border-left:0}.flow>div[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);font-weight:700}.flow .fl{display:none}.flow .empty{display:none}
+.words{grid-template-columns:4.5em repeat(4,minmax(0,1fr));font-size:13px}.words>div{padding:6px;font-size:13px}.words .wl{font-size:14px}}
+</style>
+<section class="band" id="music"><div class="wrap">
+  <div class="kicker">07｜音樂與歌詞 Music &amp; Lyrics</div>
+  <h2>兩段旋律，串起四幕與兩代人</h2>
+  <p class="lead"><span class="tag t-prop">創作提案</span>　全劇以兩組核心旋律為主，透過變奏與再現曲（Reprise）串聯四幕。歌詞保留原始換行與舞臺指示，供作曲、編舞與排練參考；目前為完整創作素材，並非最終演唱版本。</p>
+  <div class="themes">
+    <div class="theme A"><span class="lt">旋律 A｜冒險與王國</span><b>又是一天大冒險</b><dl><div><dt>音樂特色：</dt><dd>輕快、活潑、四拍節奏、領唱與群唱</dd></div><div><dt>戲劇功能：</dt><dd>王國生活、冒險、人物性格</dd></div></dl></div>
+    <div class="theme B"><span class="lt">旋律 B｜友誼與約定</span><b>下一頁，下一夜</b><dl><div><dt>音樂特色：</dt><dd>溫暖、奇幻、童謠式旋律</dd></div><div><dt>戲劇功能：</dt><dd>友誼、約定、等待、重逢</dd></div></dl></div>
+  </div>
+  <h3 style="font-size:21px;margin-bottom:12px">全劇音樂敘事架構</h3>
+  <div class="flow" id="flow"></div>
+  <p class="fnote">金框處：第二幕的約定歌在第四幕再現。爸爸接唱時，觀眾也同步想起第二幕聽過的旋律，音樂本身成為記憶的媒介。</p>
+  <h3 style="font-size:21px;margin-bottom:12px">三個核心詞彙的意義變化</h3>
+  <div class="words" id="words"></div>
+  <h3 style="font-size:21px;margin-bottom:6px">原創歌詞</h3>
+  <div class="rolekey" id="rolekey"></div>
+  <div id="songlist"></div>
+  <div class="todo2"><h3>待小組討論</h3><ul>
+    <li>依旋律、編舞與排練時間，挑選各曲實際演唱的段落，讓全劇維持在約 5 分鐘。</li>
+    <li>旋律 A、B 的作曲：「下一頁」與「下一夜」是否使用同一句旋律。</li>
+    <li>石中劍、魔豆藤蔓、巨人與金蛋的道具和舞蹈呈現方式。</li>
+    <li>第三幕分割舞臺時，男孩與西維的段落如何交錯、是否同時演唱。</li>
+    <li>第四幕爸爸接唱約定歌的方式：清唱或有伴奏、音樂停頓多久。</li>
+    <li>結尾面向觀眾的提問由誰說、燈光與定格的時間點。</li>
+    <li>樂器編制與現場或錄音伴奏。</li>
+  </ul></div>
+</div></section>
+
+<style>
+#symbol{background:var(--paper2)}
+.sym{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}
+.sym li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}.sym svg{flex:none;width:34px;height:34px;color:var(--gold);margin-top:2px}.sym li div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 12px;flex:1}.sym em{grid-column:2;font-style:normal;font-size:13px;color:var(--gold)}
+.sym b{font-family:"Noto Serif TC",serif;font-size:18px;color:var(--ink)}
+@media(max-width:420px){.sym li div{grid-template-columns:1fr}.sym em{grid-column:1}}
+.sym span{color:var(--soft);font-size:15px}
+.echoq{margin:36px 0 0;padding:22px 26px;border-radius:12px;background:var(--navy);color:#f3ecda;font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.2vw,22px);line-height:1.6}
+.echoq small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--goldf);margin-bottom:6px}
+</style>
+<section class="band" id="symbol"><div class="wrap">
+  <div class="kicker">08｜故事象徵與首尾呼應 Symbolism</div>
+  <h2>故事裡的意象</h2>
+  <ul class="sym" id="symcards"></ul>
+  <p class="echoq"><small>首尾呼應：第二幕 ↔ 第四幕</small>同樣是一本故事書被打開，同樣是天空出現一雙充滿好奇的眼睛，卻相隔了整整一個世代。</p>
+</div></section>
+
+
+<style>
+footer{background:var(--navy2);color:#bdb6a3;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.modal{position:fixed;inset:0;background:#0b1024cc;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--paper);color:var(--ink);border-radius:14px;max-width:820px;width:100%;max-height:90vh;display:flex;flex-direction:column;padding:22px;gap:12px}
+.mbox h3{font-size:22px}
+.mbox .row{display:flex;gap:8px;flex-wrap:wrap}
+.mbox textarea{flex:1;min-height:240px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.mbox .seg button[aria-pressed=true]{background:var(--navy);color:#f6f1e6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#f6f1e6;padding:10px 18px;border-radius:99px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;font-size:15px}
+.toast.on{opacity:1}
+.actgroup h3.ah{display:none;font-size:22px;margin:16px 0 10px}
+</style>
+<footer><div class="wrap"><span>課程名稱：劇場遊戲期末展演－繪聲繪影<br>《下一頁，我們明天見》（暫定）改編自《天大好事》・小組討論用，尚未定稿</span><span style="text-align:end">版本：v1.18<br>更新日期：2026-12-20</span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <h3 id="mtitle">匯出完整企劃</h3>
+    <p style="margin:0;color:var(--soft);font-size:14px">包含故事大綱、雙線敘事、十一場劇本（含初稿標示）與故事象徵。可複製後貼到共用文件；若需要檔案，可貼進記事本另存為 .md 或 .txt。</p>
+    <div class="row seg"><button class="btn" id="fmtMd" aria-pressed="true">Markdown</button><button class="btn" id="fmtTxt" aria-pressed="false">純文字</button></div>
+    <textarea id="exportText" readonly aria-label="匯出內容"></textarea>
+    <div class="row">
+      <button class="btn pri" id="copyExport">複製全部</button>
+            <button class="btn" id="closeModal" style="margin-left:auto">關閉</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ACTS=[
+ {n:1,title:"日復一日的冒險",phase:"起",cls:"a1",color:"#b8893a",
+  text:"王國裡住著一位熱愛冒險的西維公主，以及許多與她共同生活的村民。每一天，他們都會展開充滿驚奇與挑戰的冒險：從石頭裡拔出寶劍、爬上魔豆藤蔓躲過巨人……這些都是經典童話裡一生難得的奇遇，對西維而言卻只是每天的例行公事，情節與結局早已寫定。日復一日，她逐漸感到疲乏，開始期待王國裡能發生一些故事之外的事情。",
+  scene:"奇幻王國",event:"經歷過所有童話冒險的西維，開始渴望故事之外的事。",mood:"歡樂、疲乏、期待"},
+ {n:2,title:"天空中的眼睛",phase:"承",cls:"a2",color:"#2b4a8a",
+  text:"現實世界中，一位剛學會閱讀的小男孩拿起一本故事書。當他翻開書本的瞬間，奇幻王國的天空突然出現一雙巨大的眼睛，引起村民的恐慌與騷動。\n然而，西維與村民們逐漸被那雙水汪汪、充滿好奇的眼睛吸引。小男孩的出現，使王國裡的冒險有了不同於以往的意義。\n這是西維第一次遇見原有故事情節之外的事件：讀者的出現，成為她真正無法預料的大冒險。\n白天，小男孩透過閱讀拜訪王國；夜晚，西維與村民則進入小男孩的夢境，與他共同冒險。兩個世界因此建立了深厚的情感連結，也約好了「下一頁，下一夜，我們明天見」。",
+  scene:"現實世界、奇幻王國、夢境",event:"讀者與故事角色相遇，許下「明天見」的約定。",mood:"驚恐、好奇、親近、歡樂"},
+ {n:3,title:"被遺忘的王國",phase:"轉",cls:"a3",color:"#4f6b5e",
+  text:"小男孩漸漸長大，開始面臨升學與課業壓力。曾經陪伴他的故事書，逐漸被國語、數學、理化、生物等各種學科書籍取代。\n龐大的課業負擔、對未來的期待與焦慮，使他逐漸遺忘閱讀故事的樂趣，也失去了昔日的好奇心與想像力。\n與此同時，西維公主與村民們十分想念小男孩。他們一次又一次地仰望天空，期待那雙熟悉的眼睛再次出現。\n然而，一年又一年過去，王國再也沒有等到那雙充滿好奇的眼睛。曾經說好的「明天見」，成了遙遙無期的等待。",
+  scene:"現實世界的求學生活、奇幻王國",event:"兩個世界失去聯繫。",mood:"忙碌、焦慮、遺忘、思念、失落"},
+ {n:4,title:"久違的重逢",phase:"合",cls:"a4",color:"#a8743c",
+  text:"昔日的小男孩已經長大成人，也有了自己的兒子。成年後的他面臨種種生活困境與現實壓力，逐漸失去冒險的勇氣，甚至對人生失去了希望。\n有一天，兒子興高采烈地跑來找他玩，他卻無心陪伴，只是隨口說：「去看故事書啦！」\n兒子在書櫃深處發現一本被遺忘已久的故事書，充滿好奇地翻開它。\n就在這一瞬間，奇幻王國的天空再次出現一雙充滿好奇的眼睛。西維與村民們歡欣鼓舞，熱情地向天空打招呼：「嗨！你好！好久不見了，你還好嗎？我們一起展開今天的冒險吧！」\n兒子與故事中的角色互動，並度過一晚又一晚美好的夢境。他迫不及待地將這些奇妙的冒險分享給爸爸，還唱起了在夢裡學會的約定歌。\n爸爸不自覺地接唱，因此想起自己的童年、那本故事書，以及曾經陪伴他的奇幻王國。\n當天晚上，父子倆一同在夢境中與西維及村民們相見。爸爸重新尋回曾經擁有的好奇心、想像力與冒險精神，也與兒子共同展開新的冒險。\n最後，兒子拿著故事書走向台下，問觀眾：「那麼，你的下一頁呢？」觀眾也成為王國的下一位讀者。",
+  scene:"成年生活、奇幻王國、夢境",event:"父子與王國居民跨越世代的重逢，故事遞向觀眾。",mood:"挫折、冷漠、驚喜、懷念、感動、希望"}
+];
+// scr: [kind,who,text] kind: d 舞臺動作 / n 旁白 / say 台詞 / sing 歌詞；內容同 Google 文件劇本
+const SC=[{"id": "1-1", "a": 1, "t": "王國裡的一天", "set": "奇幻王國", "cast": "西維、村民、旁白", "mood": "活潑、歡樂、充滿生命力", "sum": "王國裡住著熱愛冒險的西維公主與許多村民，每一天他們都一起展開充滿驚奇與挑戰的冒險。", "scr": [["d", null, "晨光亮起，村民各自開始一天的生活。西維從書頁間跳上舞臺中央。"], ["n", "旁白", "在一本故事書裡，住著一位熱愛冒險的西維公主。每天早晨，當王國甦醒，她的冒險就開始了。"], ["sing", "西維（唱）", "太陽升起，新的一天，\n翻開故事的下一頁！"], ["d", null, "村民推出插在石頭裡的寶劍，一個接一個上前拔劍，使盡全力卻怎麼也拔不出來。"], ["sing", "村民（唱）", "石頭裡插著一把劍，\n誰能拔出這把劍？"], ["d", null, "西維自信地走上前，握住劍柄。"], ["sing", "西維（唱）", "一、二、三！寶劍出現！\n下一頁，下一頁！"], ["say", "村民甲", "拔出來了！今天也是你！"], ["say", "西維", "下一個冒險是什麼？"], ["say", "村民乙", "魔豆！魔豆又長高了！"], ["d", null, "村民以手臂和身體搭成向上生長的魔豆藤蔓，西維順著藤蔓往上爬。"], ["sing", "村民（唱）", "魔豆長呀長上天，\n雲端住著大巨人！"], ["d", null, "巨人的腳步聲咚、咚響起。西維左躲右閃，抱起金蛋滑下藤蔓。"], ["sing", "西維（唱）", "左邊躲呀，右邊閃，\n帶著金蛋回家園！"], ["say", "村民", "金蛋！金蛋！"], ["d", null, "燈光轉為黃昏，全體圍成一圈。"], ["sing", "全體（唱）", "太陽下山，星星出現，\n又完成了一天的冒險！\n闔上今天的這一頁，\n我們明天見！"], ["d", null, "西維雙手做出闔上書頁的動作，燈光暗下。"]], "todo": ["當天的冒險具體是什麼", "村民人數與各自的特色", "奇幻王國的特色"]}, {"id": "1-2", "a": 1, "t": "一成不變的日子", "set": "奇幻王國", "cast": "西維、村民、旁白", "mood": "從歡樂逐漸轉為疲乏", "sum": "日復一日的冒險逐漸讓西維感到疲乏，她開始期待王國裡能發生一些與以往不同的事情。", "scr": [["d", null, "燈光再次亮起，又是新的一天。音樂響起，村民用同樣的旋律、同樣的動作重複拔劍、爬魔豆、躲巨人，速度越來越快，像書頁被快速翻過。"], ["n", "旁白", "就這樣，一天又一天，一年又一年。王國裡的冒險從未停止，但西維卻漸漸感到疲乏。"], ["say", "村民甲", "快呀！寶劍在等你！"], ["d", null, "西維沒精打采地拔出寶劍。"], ["say", "西維", "……拔出來了。"], ["say", "村民乙", "接下來是魔豆！"], ["say", "西維", "我知道。然後是巨人，然後是金蛋，然後太陽下山。"], ["d", null, "村民繼續熱鬧地重複舞蹈。西維停下腳步，走到舞臺前方，音樂轉慢。"], ["sing", "西維（唱）", "又是寶劍，又是巨人，\n又是熟悉的冒險。\n翻過一頁，又是一頁，\n怎麼都是相同的情節？"], ["d", null, "村民定格在冒險的動作中，燈光只照著西維。"], ["sing", "西維（唱）", "天空之外，故事的另一邊，\n會不會有我沒見過的世界？"], ["d", null, "音樂停止，西維仰望天空。銜接第二幕。"]], "todo": ["王國裡有哪些具體的冒險？", "如何透過重複的戲劇動作，呈現西維從興奮到疲乏的過程？", "「抬頭望天」是否作為貫穿全劇的動作母題"]}, {"id": "2-1", "a": 2, "t": "第一位讀者", "set": "現實世界", "cast": "小男孩、旁白", "mood": "好奇、期待", "sum": "現實世界中，一位剛學會閱讀的小男孩拿起一本故事書，翻開了它。", "scr": [["d", null, "舞臺左區的現實世界亮起。小男孩在書櫃前踮起腳尖，從最上層抽出一本故事書。"], ["n", "旁白", "在故事書之外的世界，有一個剛剛學會閱讀的小男孩。有一天，他發現了一本故事書。"], ["say", "小男孩", "咦？這是什麼故事？"], ["d", null, "小男孩捧著書，一個字一個字念出封面上的書名。"], ["say", "小男孩", "《天、大、好、事》。"], ["d", null, "小男孩翻開第一頁，用手指著字，慢慢地念。"], ["say", "小男孩", "「在一本故事書裡，住著一位熱愛冒險的西維公主。每天早晨，王國一醒來，她的冒險就開始了。」"], ["d", null, "翻書音效響起，舞臺右區奇幻王國的燈光同時亮起。"]], "todo": ["兩個世界是否同時出現在舞臺上", "翻書瞬間的燈光／音效"]}, {"id": "2-2", "a": 2, "t": "王國的騷動", "set": "奇幻王國", "cast": "西維、村民、小男孩（左區）", "mood": "驚恐、混亂，逐漸轉為好奇", "sum": "小男孩翻開書的瞬間，王國天空出現一雙巨大的眼睛，引起村民恐慌與騷動；然而西維與村民們逐漸被那雙水汪汪、充滿好奇的眼睛吸引。", "scr": [["d", null, "王國的天空突然出現一雙巨大的眼睛。村民四處奔跑，有人躲藏，有人抬頭張望。"], ["say", "村民甲", "快看！天空上面有東西！"], ["say", "村民乙", "那是什麼？好大的眼睛！"], ["say", "村民丙", "故事裡從來沒有寫過這個啊！"], ["d", null, "西維仔細觀察那雙眼睛，慢慢向前。"], ["say", "西維", "等等，你們看，他好像也在看著我們。"], ["d", null, "左區的小男孩把臉湊近書頁，好奇地眨眨眼；天空中的眼睛也跟著眨了一下。"], ["d", null, "西維向天空揮手。"], ["say", "西維", "嗨！你好呀！你是誰？"], ["say", "小男孩（驚訝地對著書本）", "她……在跟我說話？我、我在看你的故事！"], ["say", "西維（轉向村民，眼睛發亮）", "你們聽見了嗎？這是故事裡沒有寫過的事！"]], "todo": ["眼睛的呈現方式（投影、布幕、道具、演員）", "騷動的舞臺調度"]}, {"id": "2-3", "a": 2, "t": "共同的冒險", "set": "奇幻王國與夢境", "cast": "小男孩、西維、村民、旁白", "mood": "歡樂、親密、奇幻", "sum": "白天，小男孩透過閱讀拜訪王國；夜晚，西維與村民進入小男孩的夢境，與他共同冒險。兩個世界因此建立深厚的情感連結。", "scr": [["n", "旁白", "從那天起，小男孩每天都會翻開故事書，拜訪這個奇幻的王國。而當夜晚來臨，王國裡的朋友們也會悄悄走進他的夢裡。"], ["d", null, "白天：左區的小男孩翻開書，右區的西維向他揮手。"], ["sing", "西維（唱）", "翻開下一頁，\n你會看見我的世界。"], ["d", null, "燈光轉為夜晚。小男孩躺下睡著，舞臺中線的燈光消失，西維與村民走進他的夢。"], ["sing", "小男孩（唱）", "等到下一夜，\n我想走進你的世界。"], ["d", null, "夢中，大家一起重演第一幕的冒險；這一次，由小男孩拔出寶劍、帶回金蛋，熟悉的冒險因為多了一位朋友而變得新鮮。"], ["sing", "二人合唱", "白天在書裡相見，\n夜晚在夢裡冒險。\n故事還沒有寫完，\n下一頁，下一夜，\n我們約好，明天見！"], ["say", "村民甲", "天快亮了！我們該回到書裡了！"], ["d", null, "西維從王國的大樹上摘下一片小葉子，放進小男孩的手心。"], ["say", "西維", "送給你。把它夾在書裡，下次翻開，就能找到我們這一頁。"], ["d", null, "小男孩把小葉子夾進故事書，當作書籤。"], ["say", "西維", "明天，你還會來嗎？"], ["say", "小男孩", "當然！我們明天見！"], ["sing", "西維（唱）", "下一頁，我在哪裡？"], ["sing", "小男孩（唱）", "在我翻開的故事裡。"], ["sing", "小男孩（唱）", "下一夜，我在哪裡？"], ["sing", "西維（唱）", "在我們冒險的夢裡。"], ["sing", "二人（唱）", "下一頁，下一夜，\n我們明天見！"], ["d", null, "天亮了。小男孩醒來，抱著夾著葉子書籤的故事書，燈光漸暗。"]], "todo": ["小男孩與西維如何第一次建立聯繫？", "他們共同經歷了哪些值得記憶的冒險？", "是否設計一個屬於彼此的約定，作為後續重逢的伏筆？"]}, {"id": "3-1", "a": 3, "t": "長大的代價", "set": "現實世界", "cast": "求學階段的小男孩、旁白", "mood": "忙碌、緊張、壓迫", "sum": "小男孩漸漸長大，面臨升學與課業壓力，故事書逐漸被國語、數學、理化、生物等學科書籍取代；他遺忘了閱讀故事的樂趣，也失去昔日的好奇心與想像力。", "scr": [["d", null, "左區的現實世界亮起，時鐘的滴答聲響起。男孩已經長高，穿上制服；書桌上的課本、考卷與參考書一本本疊高。右區的王國在微光中靜止。"], ["n", "旁白", "時間一天天過去，小男孩漸漸長大。他開始有了更多必須完成的事情，也有了更多對未來的煩惱。"], ["d", null, "急促的節奏響起。男孩機械化地翻書、寫考卷，動作越來越快。"], ["sing", "男孩（唱）", "國語、數學，考卷一疊，\n讀完一頁，還有一頁。\n今天沒有時間，\n明天還要考試，\n故事就留到明天！"], ["d", null, "男孩伸手到書櫃拿參考書，卻拿出了那本故事書。葉子書籤從書頁間露出一角，他停住，猶豫片刻。"], ["say", "男孩", "等我有空的時候再看吧。"], ["d", null, "男孩把故事書推回書櫃最深處，葉子書籤仍夾在那一頁。他回到書桌前埋頭讀書，燈光轉暗。"]], "todo": ["如何表現年齡變化（換演員、服裝、動作）", "課業壓力的舞臺動作", "時間流逝的表現手法"]}, {"id": "3-2", "a": 3, "t": "漫長的等待", "set": "奇幻王國", "cast": "西維、村民、男孩（左區）、旁白", "mood": "期待、思念、失落", "sum": "西維公主與村民十分想念小男孩，一次又一次仰望天空；然而一年又一年過去，再也沒有等到那雙充滿好奇的眼睛。", "scr": [["d", null, "右區的奇幻王國亮起。西維與村民站在大樹下仰望天空，等待熟悉的眼睛出現。"], ["say", "村民", "他今天會來嗎？"], ["say", "西維", "也許他今天比較忙，我們明天再等他吧。"], ["d", null, "緩慢的等待旋律響起。燈光由白天轉為夜晚，再由夜晚轉為白天；村民一次又一次仰望天空。"], ["sing", "西維（唱）", "等過一天，又過一天，\n你怎麼還沒翻開那一頁？\n等過一夜，又過一夜，\n你怎麼沒出現在夢裡面？"], ["d", null, "左區燈光同時亮起：男孩埋首書堆，沒有抬頭。兩區同時演出，中間隔著舞臺中線。"], ["sing", "男孩（唱）", "下一頁，等我有空再見。"], ["sing", "西維（唱）", "下一夜，你會不會出現？"], ["d", null, "左區燈光熄滅。村民一個接一個離開，最後只剩下西維。"], ["n", "旁白", "一天、兩天，一年、兩年……王國裡的人們等了好久好久，天空卻再也沒有出現那雙熟悉的眼睛。"], ["d", null, "西維走到大樹下，望著當年摘下葉子的那根枝頭。"], ["sing", "西維（獨唱）", "你曾經說過，我們明天見。\n可是明天……\n究竟有多遠？"], ["d", null, "時鐘聲停止。西維望著天空，沉默不語，燈光漸暗。"]], "todo": ["如何運用現實世界的忙碌與王國的等待形成對比？", "王國是否會因為失去讀者而逐漸改變？", "西維是否仍然堅持每天冒險？"]}, {"id": "4-1", "a": 4, "t": "失去冒險之心的大人", "set": "現實世界，父子家中", "cast": "爸爸、兒子、旁白", "mood": "疲憊、沉重、疏離", "sum": "昔日的小男孩長大成人，有了自己的兒子；他面臨種種生活困境與現實壓力，逐漸失去冒險的勇氣，甚至對人生失去了希望。兒子興高采烈地找他玩，他卻無心陪伴，只是隨口說：「去看故事書啦！」", "scr": [["d", null, "左區的現實世界亮起。許多年後，男孩已經成為一位爸爸。他疲憊地坐在椅子上，身旁堆滿工作文件。"], ["n", "旁白", "許多年後，昔日的小男孩成為了一位父親。生活中的種種困難，讓他漸漸忘記自己也曾經是一個充滿好奇、熱愛冒險的孩子。"], ["d", null, "兒子興高采烈地跑過來，拉著爸爸的衣角。"], ["say", "兒子", "爸爸！爸爸！你可以陪我玩嗎？"], ["say", "爸爸（頭也不抬）", "爸爸現在沒空，去看故事書啦！"], ["d", null, "兒子失望地離開，走向書櫃。"]], "todo": ["爸爸具體面臨哪些生活困境", "「失去希望」要呈現到什麼程度（考量觀眾年齡）", "兒子的年齡設定"]}, {"id": "4-2", "a": 4, "t": "天空再次出現眼睛", "set": "現實世界與奇幻王國", "cast": "兒子、西維、村民", "mood": "驚喜、激動、歡樂", "sum": "兒子在書櫃深處發現一本被遺忘已久的故事書，充滿好奇地翻開它；就在這一瞬間，王國天空再次出現一雙充滿好奇的眼睛，西維與村民歡欣鼓舞，熱情地向天空打招呼。", "scr": [["d", null, "兒子在書櫃最深處找到一本布滿灰塵的故事書。他吹掉灰塵，翻開書頁，一片乾枯的小葉子從書中飄落。"], ["d", null, "兒子撿起小葉子，好奇地看了看，把它夾回書裡，念出封面上的書名。"], ["say", "兒子", "《天大好事》。"], ["say", "兒子", "「在一本故事書裡，住著一位熱愛冒險的西維公主。每天早晨，王國一醒來，她的冒險就開始了。」"], ["d", null, "翻書音效響起，與第二幕第一場相同，右區的王國重新亮起。"], ["d", null, "王國的天空再次出現一雙充滿好奇的眼睛。"], ["say", "村民", "快看！是眼睛！那雙眼睛又出現了！"], ["say", "西維（奔到大樹下，仰望天空）", "嗨！你好！好久不見了，你還好嗎？我們一起展開今天的冒險吧！"], ["d", null, "兒子驚喜地望著故事書，開始與王國裡的角色互動。"], ["d", null, "〈又是一天大冒險〉的旋律重現。夜裡，西維與村民走進兒子的夢，帶著他拔劍、爬魔豆、躲巨人。"], ["d", null, "夢的最後，西維輕聲哼起第二幕的約定歌，兒子跟著學。"], ["say", "西維", "這是我們王國的約定歌，明天見的時候要唱喔！"]], "todo": ["西維是否一開始就知道眼睛屬於另一個孩子", "與 2-1、2-2 的呼應程度"]}, {"id": "4-3", "a": 4, "t": "喚醒童年的記憶", "set": "現實世界，父子家中", "cast": "爸爸、兒子", "mood": "興奮、疑惑、懷念", "sum": "兒子與故事中的角色互動，度過一晚又一晚美好的夢境，並迫不及待把冒險分享給爸爸；爸爸因此想起自己的童年、那本故事書，以及曾經陪伴他的奇幻王國。", "scr": [["d", null, "早晨，左區。兒子抱著故事書，迫不及待地跑向爸爸。"], ["say", "兒子", "爸爸！我昨天晚上夢到故事書裡的西維公主了！她帶我去冒險，還有好多好多朋友！"], ["say", "爸爸", "西維公主？什麼故事書？"], ["d", null, "兒子拿出故事書。爸爸接過書本，凝視著熟悉的封面。"], ["say", "兒子", "她還教我唱歌喔！"], ["sing", "兒子（唱）", "下一頁，我在哪裡？"], ["sing", "爸爸（下意識接唱）", "在我翻開的故事裡。"], ["sing", "兒子（唱）", "下一夜，我在哪裡？"], ["sing", "爸爸（唱）", "在我們冒險的夢裡……"], ["d", null, "音樂短暫停頓。爸爸慢慢翻開書本，看見夾在書頁間的那片小葉子。"], ["say", "爸爸（口白）", "原來……我還記得。"]], "todo": ["喚醒爸爸童年記憶的關鍵事件", "是否以回憶片段重現第二幕畫面"]}, {"id": "4-4", "a": 4, "t": "夢境中的重逢", "set": "奇幻王國、父子的夢境", "cast": "爸爸、兒子、西維、村民", "mood": "感動、溫暖、充滿希望", "sum": "當天晚上，父子倆一同在夢境中與西維及村民相見；爸爸重新尋回曾經擁有的好奇心、想像力與冒險精神，也與兒子共同展開新的冒險。", "scr": [["d", null, "夜晚，父子一同入睡。舞臺中線的燈光消失，兩人一起走進夢境，來到奇幻王國。爸爸手中握著那片小葉子。"], ["d", null, "西維望著眼前已經長大成人的昔日好友，看見他手中的葉子。"], ["say", "西維", "原來是你！你回來了！"], ["say", "爸爸", "好久不見……"], ["d", null, "王國裡的村民紛紛上前迎接他們。"], ["sing", "西維（唱）", "好久不見，你回來啦！\n還記得我們的約定嗎？"], ["sing", "爸爸（唱）", "走過好多年，走過好多夜，\n差點忘了故事還有下一頁。"], ["sing", "兒子（唱）", "那就牽著我的手，\n我們一起往前走！"], ["say", "西維", "準備好了嗎？我們一起展開今天的冒險吧！"], ["d", null, "爸爸牽起兒子的手，與王國裡的朋友們一同出發，重現第一幕的冒險舞。"], ["sing", "全體合唱", "翻開下一頁，\n世界依然值得探險。\n走進下一夜，\n夢想依然值得實現。\n\n白天在書裡相見，\n夜晚在夢裡冒險。\n無論歲月走了多遠，\n我們的故事還沒有寫完。\n\n下一頁，下一夜，\n我們明天見！"], ["d", null, "全體唱完終曲後，音樂停止。兒子拿著故事書走向舞臺前方，面向觀眾。"], ["say", "兒子", "那麼，你的下一頁呢？"], ["d", null, "兒子翻開書本，全體演員定格，燈光熄滅。全劇結束。"]], "todo": ["爸爸如何辨認昔日的朋友？", "西維如何認出已經長大的男孩？", "最後的冒險是否可以重現第二幕的冒險，形成跨越世代的呼應？"]}];
+const SONGS=[
+ {id:"s1",act:1,theme:"A",title:"〈又是一天大冒險〉",kind:"開場曲",scenes:["1-1"],
+  style:"活潑、俏皮，具有音樂劇開場曲（Opening Number）的特色",func:"呈現王國生活與冒險日常；以石中劍、傑克與魔豆的經典童話快速建立冒險情境",singers:"西維（領唱）、村民、全體",idea:"兩個經典冒險以歌唱及舞蹈快速呈現，不需完整重述原始童話。",
+  b:[["西維","太陽升起，新的一天，\n翻開故事的下一頁！"],["村民","石頭裡插著一把劍，\n誰能拔出這把劍？"],["西維","一、二、三！寶劍出現！\n下一頁，下一頁！"],["村民","魔豆長呀長上天，\n雲端住著大巨人！"],["西維","左邊躲呀，右邊閃，\n帶著金蛋回家園！"],["全體","太陽下山，星星出現，\n又完成了一天的冒險！\n闔上今天的這一頁，\n我們明天見！"]]},
+ {id:"s2",act:1,theme:"A",title:"再現曲：一成不變的日子",kind:"再現曲（Reprise）",scenes:["1-2"],
+  style:"旋律 A 的再現",func:"呈現西維從興奮到疲乏，並銜接第二幕",singers:"西維；村民重複旋律與舞蹈",idea:"村民重複相同的旋律及舞蹈，西維卻逐漸失去興致。",
+  b:[["d","村民重複相同的旋律及舞蹈，西維卻逐漸失去興致。"],["西維","又是寶劍，又是巨人，\n又是熟悉的冒險。\n翻過一頁，又是一頁，\n怎麼都是相同的情節？\n\n天空之外，故事的另一邊，\n會不會有我沒見過的世界？"],["d","音樂停止，西維仰望天空，銜接第二幕。"]]},
+ {id:"s3",act:2,theme:"B",title:"〈下一頁，下一夜〉",kind:"主題曲",scenes:["2-3"],
+  style:"溫暖、奇幻、充滿好奇與期待",func:"建立讀者與書中角色的友誼：白天在書裡相見，夜晚在夢裡冒險",singers:"西維、小男孩、二人合唱",idea:"「下一頁」與「下一夜」建議使用相同的旋律，讓兩個同音詞透過歌詞情境產生不同意義。",
+  b:[["西維","翻開下一頁，\n你會看見我的世界。"],["小男孩","等到下一夜，\n我想走進你的世界。"],["二人合唱","白天在書裡相見，\n夜晚在夢裡冒險。\n故事還沒有寫完，\n下一頁，下一夜，\n我們約好，明天見！"]]},
+ {id:"s4",act:2,theme:"B",title:"約定歌：問答式演唱",kind:"約定歌",scenes:["2-3"],
+  style:"問答式演唱",func:"兩個角色專屬的約定，也是第四幕喚醒記憶的關鍵",singers:"西維、小男孩、二人",idea:"這段旋律在第四幕由兒子唱出、爸爸接唱，讓觀眾同步喚起第二幕的歌曲記憶。",
+  b:[["西維","下一頁，我在哪裡？"],["小男孩","在我翻開的故事裡。"],["小男孩","下一夜，我在哪裡？"],["西維","在我們冒險的夢裡。"],["二人","下一頁，下一夜，\n我們明天見！"]]},
+ {id:"s5",act:3,theme:"B",title:"〈遙遠的下一頁〉",kind:"等待的變奏",scenes:["3-1","3-2"],
+  style:"現實世界急促的節奏，與奇幻王國緩慢的等待旋律交錯呈現",func:"兩個世界失去聯繫；約定的「明天見」成為遙遙無期的等待",singers:"男孩、西維（含獨唱）",idea:"可運用分割舞臺，讓兩個世界同時演出；加入時鐘音效、重複仰望天空的動作與燈光變化，呈現時間流逝。",
+  b:[["男孩","國語、數學，考卷一疊，\n讀完一頁，還有一頁。\n今天沒有時間，\n明天還要考試，\n故事就留到明天！"],["西維","等過一天，又過一天，\n你怎麼還沒翻開那一頁？\n等過一夜，又過一夜，\n你怎麼沒出現在夢裡面？"],["男孩","下一頁，等我有空再見。"],["西維","下一夜，你會不會出現？"],["西維獨唱","你曾經說過，我們明天見。\n可是明天……\n究竟有多遠？"],["d","此處可以加入時鐘音效、重複仰望天空的動作，以及燈光變化，呈現時間流逝。"]]},
+ {id:"s6",act:4,theme:"B",title:"記憶的再現",kind:"約定歌再現",scenes:["4-3"],
+  style:"約定歌旋律再現",func:"兒子唱出約定歌，爸爸無意識接唱，喚醒童年記憶",singers:"兒子、爸爸",idea:"音樂本身成為記憶的媒介：爸爸接唱時，觀眾也同步想起第二幕的旋律。",
+  b:[["d","兒子唱出第二幕的約定歌，爸爸在無意識中接唱。"],["兒子","下一頁，我在哪裡？"],["爸爸","在我翻開的故事裡。"],["兒子","下一夜，我在哪裡？"],["爸爸","在我們冒險的夢裡……"],["d","（爸爸凝視故事書，音樂短暫停頓。）"],["爸爸口白","原來……我還記得。"]]},
+ {id:"s7",act:4,theme:"B",title:"終曲〈下一頁，我們明天見〉",kind:"終曲",scenes:["4-4"],
+  style:"旋律 B 為主，全體合唱",func:"父子與王國居民重逢，回應全劇核心問題",singers:"西維、爸爸、兒子、全體合唱",idea:"唱完後接後設結尾：兒子面向觀眾提問，全體定格、燈光熄滅。",
+  b:[["西維","好久不見，你回來啦！\n還記得我們的約定嗎？"],["爸爸","走過好多年，走過好多夜，\n差點忘了故事還有下一頁。"],["兒子","那就牽著我的手，\n我們一起往前走！"],["全體合唱","翻開下一頁，\n世界依然值得探險。\n走進下一夜，\n夢想依然值得實現。\n\n白天在書裡相見，\n夜晚在夢裡冒險。\n無論歲月走了多遠，\n我們的故事還沒有寫完。\n\n下一頁，下一夜，\n我們明天見！"],["d","全體演員唱完終曲後，音樂停止。兒子拿著故事書走向舞臺前方，面向觀眾。"],["兒子","那麼，你的下一頁呢？"],["d","兒子翻開書本，全體演員定格，燈光熄滅。"]]}
+];
+const SONGOF={};SONGS.forEach(s=>s.scenes.forEach(id=>(SONGOF[id]=SONGOF[id]||[]).push(s)));
+const SYM=[
+ ["奇幻王國","想像力與內在精神世界",'<path d="M8 38h32M12 38V22l6-6 6 6v16M26 38V14l7-7 7 7v24" fill="none" stroke="currentColor" stroke-width="2.4"/>'],
+ ["西維","童心、好奇心與冒險精神",'<circle cx="24" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 42l10-20 10 20z" fill="none" stroke="currentColor" stroke-width="2.4"/>'],
+ ["天空中的眼睛","對世界的好奇與探索渴望",'<path d="M4 24q20-18 40 0q-20 18-40 0z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="7" fill="currentColor"/>'],
+ ["故事書","連結現實與想像世界的媒介",'<path d="M4 12q10-4 20 2q10-6 20-2v26q-10-4-20 2q-10-6-20-2z M24 14v26" fill="none" stroke="currentColor" stroke-width="2.4"/>'],
+ ["夢境","超越現實限制、自由探索的空間",'<path d="M30 8a16 16 0 1 0 12 24a13 13 0 1 1-12-24z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="10" r="2" fill="currentColor"/>'],
+ ["被遺忘的書櫃","隨著成長而被擱置的童年記憶",'<rect x="8" y="6" width="32" height="36" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 18h32M8 30h32M14 18v-8M19 18v-8M33 42v-8" stroke="currentColor" stroke-width="2.4"/>'],
+ ["下一代的小男孩","希望的延續與重新開始的契機",'<path d="M24 42V22M24 26q-10 0-12-12q10 0 12 12M24 22q8 0 10-10q-8 0-10 10" fill="none" stroke="currentColor" stroke-width="2.4"/>']
+];
+const KEY="tdhs-plan-v1";
+let st={notes:{},ws:{},done:{},extra:[],tab:1};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)};
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast("已複製")}catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();toast(ok?"已複製":"無法自動複製，請手動選取文字")}}
+
+/* 02 timeline + table */
+const actOutline=a=>`第${a.n}幕｜${a.title}（${a.phase}）\n${a.text}\n・主要場景：${a.scene}\n・核心事件：${a.event}\n・情緒變化：${a.mood}`;
+$("timeline").innerHTML=ACTS.map(a=>`<article class="act ${a.cls}"><span class="phase">${a.phase}</span><div class="no">第${a.n}幕</div><h3>${a.title}</h3><p>${a.event}</p><details><summary>展開故事大綱</summary><p style="margin-top:8px;white-space:pre-line">${a.text}</p></details><p style="font-size:14px">情緒：${a.mood}</p>${SONGS.filter(g=>g.act===a.n).map(g=>`<a class="asong" href="#song-${g.id}">♪ ${g.title}</a>`).join("")}<p style="font-size:13px;opacity:.85">暫定時間：${[50,70,65,100][a.n-1]} 秒</p><button class="copy" data-copy="${a.n}">複製本幕大綱</button></article>`).join("");
+const CF=[["既定情節帶來的疲乏","建立故事背景與童話互文"],["面對未知事物的恐懼","建立情感連結"],["成長與現實壓力造成的疏離","製造情感落差"],["成年後失去童心與生活熱情","回應衝突與深化主題"]];
+$("cmpTable").tBodies[0].innerHTML=ACTS.map((a,i)=>`<tr><td data-l="">第${a.n}幕　${a.title}</td><td data-l="主要場景">${a.scene}</td><td data-l="核心事件">${a.event}</td><td data-l="主要衝突">${CF[i][0]}</td><td data-l="情緒變化">${a.mood}</td><td data-l="敘事功能">${CF[i][1]}</td></tr>`).join("");
+{const TB=[["第一幕",50,"#b8893a"],["第二幕",70,"#2b4a8a"],["第三幕",65,"#4f6b5e"],["第四幕",100,"#a8743c"],["彈性時間",15,"#9a9a9a"]];
+$("tbars").innerHTML=TB.map(([n,s,c])=>`<div class="tb"><span>${n}</span><div class="tr"><i style="width:${s}%;background:${c}"></i></div><span class="sec">${s} 秒</span></div>`).join("")+`<div class="tb"><b>合計</b><span></span><b class="sec">300 秒</b></div>`;}
+$("timeline").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copyText(actOutline(ACTS[b.dataset.copy-1]))});
+
+/* 03 lanes */
+const R={2:["童年閱讀","共同冒險"],3:["升學壓力","遺忘故事"],4:["成年困境","兒子發現故事書","重拾童心"]};
+const K={1:["重複冒險"],2:["讀者出現","建立友誼"],3:["漫長等待"],4:["新讀者出現","久違的重逢"]};
+const X={2:[[1,"小男孩第一次翻開故事書"],[2,"男孩與王國居民在夢中共同冒險"]],3:[[3,"男孩停止閱讀故事書，兩個世界失去聯繫"]],4:[[4,"兒子重新翻開故事書"],[5,"父子與王國居民在夢中重逢"]]};
+let lh='<div class="hd blank" style="background:var(--navy2)"></div>'+ACTS.map(a=>`<div class="hd" style="background:${a.color}">第${a.n}幕｜${a.phase}</div>`).join("");
+const row=(lab,cls,src,fn)=>`<div class="lab">${lab}</div>`+[1,2,3,4].map(n=>`<div class="cell ${cls}" data-l="第${n}幕・${lab}">${(src[n]||[]).map(fn).join("")||'<span class="dash">—</span>'}</div>`).join("");
+lh+=`<div style="display:contents" class="real">${row("現實世界","real",R,s=>`<span class="node">${s}</span>`)}</div>`;
+lh+=`<div style="display:contents" class="cross">${row("交會點","cross",X,([i,s])=>`<div class="xp"><b>${i}</b><span>${s}</span></div>`)}</div>`;
+lh+=`<div style="display:contents" class="king">${row("奇幻王國","king",K,s=>`<span class="node">${s}</span>`)}</div>`;
+$("lanes").innerHTML=lh;
+// mobile: reorder by act
+const mq=matchMedia("(max-width:760px)");
+function laneOrder(){const cells=[...$("lanes").querySelectorAll(".cell")];cells.forEach((c,i)=>{const act=i%4,lane=Math.floor(i/4);c.style.order=mq.matches?act*10+lane+1:""});$("lanes").querySelectorAll(".hd").forEach((h,i)=>{h.style.order=mq.matches?(i-1)*10:""})}
+laneOrder();mq.addEventListener?.("change",laneOrder);
+
+/* curve */
+const CV=[["1-1",66],["1-2",44],["2-1",56],["2-2",52],["2-3",84],["3-1",40],["3-2",24],["4-1",10],["4-2",64],["4-3",76],["4-4",96]];
+const svg=$("curve");let csel=-1;
+function draw(){const W=svg.clientWidth||600,H=svg.clientHeight||320,pl=12,pr=12,pt=34,pb=46;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const x=i=>pl+(W-pl-pr)*(i+.5)/CV.length,y=v=>pt+(H-pt-pb)*(1-v/100);
+ const bounds=[0,2,5,7,11],cols=["#b8893a","#2b4a8a","#4f6b5e","#a8743c"];let g="";
+ for(let k=0;k<4;k++){const x0=pl+(W-pl-pr)*bounds[k]/CV.length,x1=pl+(W-pl-pr)*bounds[k+1]/CV.length;g+=`<rect x="${x0}" y="${pt-24}" width="${x1-x0}" height="${H-pt-pb+24}" fill="${cols[k]}" opacity=".18"/><text x="${(x0+x1)/2}" y="${pt-8}" fill="#e8dcba" font-size="13" text-anchor="middle">第${k+1}幕</text>`}
+ let d=`M${x(0)},${y(CV[0][1])}`;for(let i=1;i<CV.length;i++){const xm=(x(i-1)+x(i))/2;d+=` C${xm},${y(CV[i-1][1])} ${xm},${y(CV[i][1])} ${x(i)},${y(CV[i][1])}`}
+ g+=`<path d="${d}" fill="none" stroke="#c9ac66" stroke-width="3"/>`;
+ const small=W<900;
+ CV.forEach(([id,v],i)=>{g+=`<g class="hit${i===csel?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${id} ${SC[i].t}"><circle cx="${x(i)}" cy="${y(v)}" r="18" fill="transparent"/><circle class="dotc" cx="${x(i)}" cy="${y(v)}" r="6" fill="#f6f1e6" stroke="#c9ac66" stroke-width="2"/></g><text x="${x(i)}" y="${H-pb+20}" fill="#cfc8b6" font-size="12" text-anchor="middle">${id}</text>`;if(!small){const s=SC[i].t;g+=`<text x="${x(i)}" y="${H-pb+36}" fill="#9e977f" font-size="11" text-anchor="middle">${s.length>5?s.slice(0,5)+"…":s}</text>`}});
+ const lo=7,hi=10;g+=`<text x="${x(lo)}" y="${y(CV[lo][1])+22}" fill="#e8dcba" font-size="13" text-anchor="middle">最低點</text><text x="${x(hi)-12}" y="${y(CV[hi][1])+18}" fill="#f3e3b0" font-size="13" font-weight="700" text-anchor="end">${small?"高潮":"情緒高潮：重逢"}</text>`;
+ svg.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const pick=i=>{csel=i;const s=SC[i];$("cinfo").innerHTML=`<b>${s.id}｜${esc(s.t)}</b>（${esc(s.mood)}）<br>${esc(s.sum)}`;draw()};
+svg.addEventListener("click",e=>{const g=e.target.closest(".hit");if(g)pick(+g.dataset.i)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".hit");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.i)}});
+
+/* 04 scenes */
+$("tabs").innerHTML=ACTS.map(a=>`<button role="tab" data-a="${a.n}" aria-selected="false" id="tab${a.n}" aria-controls="grp${a.n}">第${a.n}幕　${a.title}</button>`).join("");
+const scrHTML=items=>{let n=0;return items.map(([k,w,t])=>{if(k==="d")return `<p class="sd">（${t}）</p>`;n++;const lab=`<b class="${k==="n"?"nar":""}">${w}：</b>`;return k==="sing"?`<p class="ln">${n}. ${lab}</p><p class="lyr">${t.replace(/\n/g,"<br>")}</p>`:`<p class="ln">${n}. ${lab}${t}</p>`}).join("")};
+const sceneHTML=s=>{const a=ACTS[s.a-1];const no=s.id.split("-")[1];
+ return `<details class="scene" style="--ac:${a.color}" data-id="${s.id}" id="scene-${s.id}"><summary><span class="sn">第${a.n}幕・第${no}場</span><h3>${s.t}</h3></summary><div class="body">
+ <p class="meta"><span>場景｜${s.set}</span><span>人物｜${s.cast}</span><span>氛圍｜${s.mood}</span></p>${(SONGOF[s.id]||[]).length?`<p class="songs">${SONGOF[s.id].map(g=>`<a href="#song-${g.id}" class="songchip">♪ ${g.title}</a>`).join("")}<span class="tag t-prop">創作提案</span></p>`:""}
+ <div class="script">${scrHTML(s.scr)}</div><p class="toanim"><a href="#play" data-play="${s.id}">▶ 看這場動畫</a></p>
+ </div></details>`};
+$("scenes").innerHTML=ACTS.map(a=>`<div class="actgroup" id="grp${a.n}" role="tabpanel" aria-labelledby="tab${a.n}"><h3 class="ah">第${a.n}幕｜${a.title}</h3>${SC.filter(s=>s.a===a.n).map(sceneHTML).join("")}</div>`).join("");
+function showTab(n){st.tab=n;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.a==n));document.querySelectorAll(".actgroup").forEach(g=>g.style.display=g.id==="grp"+n?"":"none");save()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(+b.dataset.a)});
+$("tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;let n=st.tab+(e.key==="ArrowRight"?1:-1);n=(n+3)%4+1;showTab(n);$("tab"+n).focus()});
+const setAll=o=>document.querySelectorAll("#grp"+st.tab+" .scene").forEach(d=>d.open=o);
+$("expandAll").onclick=()=>setAll(true);$("collapseAll").onclick=()=>setAll(false);
+
+/* 05 symbols */
+const APP=["全劇","全劇","第二、四幕","第二、三、四幕","第二、四幕","第三、四幕","第四幕"];
+$("symcards").innerHTML=SYM.map(([n,m,ic],i)=>`<li><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg><div><b>${n}</b><span>${m}</span><em>出現：${APP[i]}</em></div></li>`).join("");
+
+/* export */
+let fmt="md";
+function build(){const md=fmt==="md",H=(l,s)=>md?`${"#".repeat(l)} ${s}`:(l<=2?`【${s}】`:`■ ${s}`),B=s=>md?`**${s}**`:s,L=s=>`- ${s}`;
+ const o=[];o.push(H(1,"《天大好事》改編故事創作企劃"),"","（創作討論階段，尚未定稿。標示：［故事設定］已確立；［創作初稿］暫定；［待小組討論］未決定）","");
+ o.push(H(2,"01 故事概述"),L("故事底本：《天大好事》"),L("參考文本：The Great Good Thing，美國作家羅德里克・湯利（Roderick Townley）著；Atheneum Books for Young Readers（Simon & Schuster 旗下），《Sylvie Cycle》首作；2001 年 5 月初版；後設奇幻青少年小說"),L("故事形式：四幕劇"),L("故事類型：奇幻、成長、親情"),L("核心主題：閱讀、想像力、童心、成長與希望"),L("敘事手法：雙線敘事（現實世界 × 奇幻王國）"),L("核心意象：故事書、天空中的眼睛"),L("核心問題：長大以後，我們是否還能保有一顆對世界充滿好奇、願意想像，也願意冒險的心？"),"",B("故事簡介"),"故事透過奇幻王國與現實世界的交會，描繪一個小男孩從童年、求學到成年，逐漸失去好奇心與想像力，最終藉由自己的兒子重新尋回閱讀的樂趣、冒險的勇氣與對生命的期待。","",B("主要角色"),...["西維公主（王國裡的女孩）","王國村民","小男孩","長大後的小男孩（爸爸）","爸爸的兒子"].map(L),"",B("故事空間"),...["奇幻王國","現實世界","夢境"].map(L),"");
+ o.push(H(2,"02 創作理念（創作提案）"),L("劇名：《下一頁，我們明天見》——改編自《天大好事》的後設童話音樂劇（暫定）"),L("下一頁：書中的世界、閱讀、未知的故事"),L("下一夜：夢中的世界、想像力、跨越現實的相遇"),L("明天見：友誼的約定、時間的流逝，以及對未來的期待"),"","核心概念：西維已經經歷過所有童話裡的冒險，卻從來沒有探索過童話之外的世界。讀者的出現，成為她真正無法預料的大冒險。","",L("互文性・冒險一：石中劍——村民輪流拔劍，使盡全力卻無法拔出。西維自信地走上前，輕鬆拔出寶劍，村民歡呼。"),L("互文性・冒險二：傑克與魔豆——西維爬上魔豆藤蔓，遇見巨人，透過閃躲、奔跑及誇張的肢體動作，最後帶著金蛋回到王國。"),L("後設結尾：兒子拿著故事書走向舞臺前方，面向觀眾：「那麼，你的下一頁呢？」全體定格，燈光熄滅。"),"",L("演出時間：第一幕 50 秒、第二幕 70 秒、第三幕 65 秒、第四幕 100 秒、彈性 15 秒，合計 300 秒"),"");
+ o.push(H(2,"02 四幕故事架構"));ACTS.forEach(a=>{o.push(H(3,`第${a.n}幕｜${a.title}（${a.phase}）`),a.text.replace(/\n/g,"\n\n"),"",L("主要場景："+a.scene),L("核心事件："+a.event),L("主要衝突："+CF[a.n-1][0]),L("情緒變化："+a.mood),L("敘事功能："+CF[a.n-1][1]),"")});
+ o.push(H(2,"03 雙線敘事"),L("現實世界：童年閱讀 → 共同冒險 → 升學壓力 → 遺忘故事 → 成年困境 → 兒子發現故事書 → 重拾童心"),L("奇幻王國：重複冒險 → 讀者出現 → 建立友誼 → 漫長等待 → 新讀者出現 → 久違的重逢"),"",B("交會點"),...Object.values(X).flat().map(([i,s])=>`${i}. ${s}`),"","情緒曲線（依劇情）：第二幕共同冒險為前半段高點；第三幕情緒下滑；第四幕初爸爸失去冒險之心為最低點；最後的重逢為情緒高潮。","");
+ o.push(H(2,"04 分幕劇本"));ACTS.forEach(a=>{o.push(H(3,`第${a.n}幕：${a.title}`),"");SC.filter(s=>s.a===a.n).forEach(s=>{o.push(H(4,`第${s.id.split("-")[1]}場：${s.t}`),`場景：${s.set}｜人物：${s.cast}｜氛圍：${s.mood}`,"");{let n=0;s.scr.forEach(([k,w,t])=>{if(k==="d"){o.push(`（${t}）`,"");return}n++;if(k==="sing")o.push(`${n}. ${w}：`,md?t.split("\n").map(x=>x?`***${x}***`:"").join("  \n"):t,"");else o.push(`${n}. ${w}：${t}`,"")})}o.push("")})});
+ o.push(H(2,"06 音樂與歌詞（創作提案）"),L("旋律 A：又是一天大冒險——輕快、活潑、四拍節奏、領唱與群唱；王國生活、冒險、人物性格"),L("旋律 B：下一頁，下一夜——溫暖、奇幻、童謠式旋律；友誼、約定、等待、重逢"),"");
+ SONGS.forEach(g=>{o.push(H(3,`第${g.act}幕｜${g.title}（旋律 ${g.theme}・${g.kind}）`),L("曲風："+g.style),L("戲劇功能："+g.func),L("演唱角色："+g.singers),L("表演構想："+g.idea),L("對應場次："+g.scenes.join("、")),"");g.b.forEach(([w,t])=>{if(w==="d")o.push(`（${t.replace(/^（|）$/g,"")}）`,"");else o.push(md?`**${w}**`:`【${w}】`,"",t.replace(/\n/g,md?"  \n":"\n"),"")})});
+ o.push(H(2,"05 故事象徵"));SYM.forEach(([n,m],i)=>o.push(L(`${n}：${m}（出現：${APP[i]}）`)));o.push("","首尾呼應：同樣是一本故事書被打開，同樣是天空出現一雙充滿好奇的眼睛，卻相隔了整整一個世代。","");
+ return o.join("\n")}
+const refresh=()=>{$("exportText").value=build()};
+$("openExport").onclick=()=>{refresh();$("modal").classList.add("on");$("copyExport").focus()};
+$("closeModal").onclick=()=>$("modal").classList.remove("on");
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("on")});
+$("fmtMd").onclick=()=>{fmt="md";$("fmtMd").setAttribute("aria-pressed","true");$("fmtTxt").setAttribute("aria-pressed","false");refresh()};
+$("fmtTxt").onclick=()=>{fmt="txt";$("fmtTxt").setAttribute("aria-pressed","true");$("fmtMd").setAttribute("aria-pressed","false");refresh()};
+$("copyExport").onclick=()=>copyText($("exportText").value);
+addEventListener("claude:export",e=>e.detail?.setRows?.("#scenes",SC.map(s=>({"場次":s.id+" "+s.t,"場景":s.set,"人物":s.cast,"概要":s.sum}))));
+
+/* full-play animation */
+{
+const NS="http://www.w3.org/2000/svg";
+const svg=$("pstage");
+const H={girl:72,v1:82,v2:78,v3:80,boy:70,teen:96,dad:112,son:64};
+const fig=(id,h,body,skin,extra)=>`<g id="c-${id}" class="t" style="opacity:0"><g class="an"><g transform="scale(1.3)"><path d="M${-h*.2} 0 L${-h*.12} ${-h*.62} L${h*.12} ${-h*.62} L${h*.2} 0Z" fill="${body}"/><line class="arm" x1="${h*.1}" y1="${-h*.56}" x2="${h*.3}" y2="${-h*.3}" stroke="${body}" stroke-width="${Math.max(4,h*.07)}" stroke-linecap="round"/><circle cx="0" cy="${-h*.8}" r="${h*.14}" fill="${skin}"/>${extra}</g></g></g>`;
+const SK="#f0cfa8";
+svg.innerHTML=`<defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2547"/><stop offset="1" stop-color="#3a5a9a"/></linearGradient><radialGradient id="pglow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#c9ac66" stop-opacity=".5"/><stop offset="1" stop-color="#c9ac66" stop-opacity="0"/></radialGradient></defs>
+<g id="kbg"><rect width="800" height="420" fill="url(#psky)"/><g fill="#f3e3b0"><circle cx="60" cy="40" r="1.6"/><circle cx="180" cy="70" r="1.2"/><circle cx="300" cy="30" r="1.5"/><circle cx="470" cy="50" r="1.4"/><circle cx="560" cy="22" r="1.2"/><circle cx="770" cy="60" r="1.6"/></g>
+<path d="M0 345 Q200 312 400 330 T800 322 V420 H0Z" fill="#2f4a3c"/><g fill="#24392e"><path d="M40 340 v-44 l20-20 20 20 v44z"/><path d="M120 340 v-32 l15-15 15 15 v32z"/><path d="M470 334 l16-44 16 44z"/></g>
+<g id="tree"><rect x="712" y="250" width="16" height="92" fill="#5a3d22"/><circle cx="720" cy="232" r="42" fill="#3f6b4d"/><circle cx="694" cy="252" r="26" fill="#4f7d5c"/><circle cx="748" cy="250" r="28" fill="#4f7d5c"/></g></g>
+<rect id="kgrey" class="o" width="800" height="420" fill="#3c4048" opacity="0"/>
+<g id="room" class="o"><rect width="400" height="420" fill="#efe6d1"/><rect y="340" width="400" height="80" fill="#d9c9a6"/>
+<g><rect x="18" y="200" width="90" height="140" fill="#8a6a3a"/><rect x="24" y="208" width="78" height="38" fill="#5e4524"/><rect x="24" y="252" width="78" height="38" fill="#5e4524"/><rect x="24" y="296" width="78" height="38" fill="#5e4524"/><rect x="28" y="214" width="8" height="32" fill="#2f4a3c"/><rect x="38" y="218" width="7" height="28" fill="#9c7d3c"/><rect x="48" y="214" width="9" height="32" fill="#2b4a8a"/><rect x="30" y="258" width="8" height="32" fill="#a8743c"/><rect x="40" y="262" width="10" height="28" fill="#4f6b5e"/></g>
+<g id="p-clock" class="o" opacity="0"><circle cx="350" cy="80" r="22" fill="#f6f1e6" stroke="#5e4524" stroke-width="4"/><line x1="350" y1="80" x2="350" y2="64" stroke="#1b2547" stroke-width="3"/><line x1="350" y1="80" x2="362" y2="84" stroke="#1b2547" stroke-width="3"/></g>
+<g id="p-bed" class="o" opacity="0"><rect x="200" y="306" width="150" height="34" rx="6" fill="#7a8fb8"/><rect x="204" y="296" width="40" height="18" rx="6" fill="#f6f1e6"/></g>
+<g id="p-chair" class="o" opacity="0"><rect x="196" y="290" width="54" height="10" fill="#6b4a2b"/><rect x="196" y="250" width="10" height="90" fill="#6b4a2b"/><rect x="240" y="298" width="8" height="42" fill="#6b4a2b"/></g>
+<g id="p-docs" class="o" opacity="0"><rect x="262" y="318" width="44" height="22" fill="#f6f1e6" stroke="#9c9c9c"/><rect x="266" y="306" width="40" height="14" fill="#ffffff" stroke="#9c9c9c"/><rect x="300" y="326" width="40" height="14" fill="#f6f1e6" stroke="#9c9c9c"/></g>
+<g id="p-stack" class="o" opacity="0" transform="translate(320 340)"><g class="an" style="transform-origin:50% 100%"><rect x="-30" y="-18" width="64" height="18" fill="#2b4a8a"/><rect x="-26" y="-36" width="58" height="18" fill="#9c7d3c"/><rect x="-32" y="-54" width="66" height="18" fill="#4f6b5e"/><rect x="-28" y="-72" width="60" height="18" fill="#a8743c"/><rect x="-30" y="-90" width="64" height="18" fill="#1b2547"/><g font-size="11" fill="#fff" text-anchor="middle"><text x="2" y="-5">國語</text><text x="3" y="-23">數學</text><text x="1" y="-41">理化</text><text x="2" y="-59">生物</text><text x="2" y="-77">考卷</text></g></g></g></g>
+<rect id="rdim" class="o" x="400" width="400" height="420" fill="#0b1024" opacity="0"/>
+<line id="pdiv" class="o" x1="400" y1="0" x2="400" y2="420" stroke="#c9ac66" stroke-width="3" stroke-dasharray="10 8" opacity="0"/>
+<ellipse id="pglowE" class="o" cx="400" cy="300" rx="330" ry="150" fill="url(#pglow)" opacity="0"/>
+<g id="p-eyes" class="o" opacity="0"><g id="p-lid" style="transform-box:fill-box;transform-origin:50% 50%"><path d="M520 100 Q600 44 680 100 Q600 156 520 100Z" fill="#f6f1e6"/><circle cx="600" cy="100" r="30" fill="#2d4f8f" stroke="#c9ac66" stroke-width="3"/><circle cx="600" cy="100" r="14" fill="#0d1430"/><circle cx="590" cy="90" r="6" fill="#fff"/></g></g>
+<path id="p-lk" class="o" fill="none" stroke="#c9ac66" stroke-width="2.5" stroke-dasharray="6 8" opacity="0"/>
+<g id="p-vine" class="o" opacity="0"><path d="M610 340 C590 300 630 270 608 230 C588 190 632 160 610 120 C592 90 620 60 612 20" fill="none" stroke="#3f8a4d" stroke-width="10" stroke-linecap="round"/><g fill="#5fae6a"><ellipse cx="596" cy="280" rx="14" ry="7"/><ellipse cx="626" cy="200" rx="14" ry="7"/><ellipse cx="596" cy="140" rx="14" ry="7"/></g></g>
+<g id="p-sword" class="t" style="opacity:0"><ellipse id="p-stone" cx="0" cy="0" rx="34" ry="16" fill="#8b8f96"/><g id="p-blade"><rect x="-3" y="-70" width="6" height="58" fill="#d9dde3"/><rect x="-12" y="-16" width="24" height="5" fill="#c9ac66"/><rect x="-3" y="-11" width="6" height="12" fill="#5a3d22"/></g></g>
+<g id="chars">${fig("v1",H.v1,"#5e8a6f",SK,'<path d="M-12 -78 l12 -16 12 16z" fill="#2f4a3c"/>')}${fig("v2",H.v2,"#7a9a5a",SK,'<path d="M-12 -74 l12 -14 12 14z" fill="#4f6b5e"/>')}${fig("v3",H.v3,"#6b8f7f",SK,'<rect x="-11" y="-80" width="22" height="7" fill="#3a5a4a"/>')}${fig("girl",H.girl,"#b8893a",SK,'<circle cx="0" cy="-71" r="8" fill="#5a3a20"/><path d="M-12 -58 l-4 10 M12 -58 l4 10" stroke="#5a3a20" stroke-width="4"/>')}${fig("boy",H.boy,"#3b6fb6",SK,'<path d="M-9 -62 q9 -10 18 0" fill="#3a2a1a"/>')}${fig("teen",H.teen,"#56606e",SK,'<path d="M-12 -85 q12 -12 24 0" fill="#3a2a1a"/>')}${fig("dad",H.dad,"#4a4f58",SK,'<path d="M-14 -99 q14 -13 28 0" fill="#3a2a1a"/>')}${fig("son",H.son,"#d0803a",SK,'<path d="M-8 -57 q8 -9 16 0" fill="#3a2a1a"/>')}</g>
+<g id="p-egg" class="t" style="opacity:0"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#e8c24a" stroke="#9c7d3c" stroke-width="2"/></g>
+<g id="p-book" class="t" style="opacity:0"><rect x="-15" y="-11" width="15" height="20" fill="#f6f1e6" stroke="#9c7d3c"/><rect x="0" y="-11" width="15" height="20" fill="#ede5d3" stroke="#9c7d3c"/><circle id="p-bglow" cx="0" cy="0" r="16" fill="none" stroke="#c9ac66" stroke-width="2" opacity="0"/></g>
+<g id="p-leaf" class="t" style="opacity:0"><g id="p-leafin"><path d="M0 -10 C10 -6 10 6 0 10 C-10 6 -10 -6 0 -10Z" fill="#6fbf5a" stroke="#2f6b3a" stroke-width="1.5"/><line x1="0" y1="-10" x2="0" y2="10" stroke="#2f6b3a" stroke-width="1.2"/></g></g>
+<rect id="pdusk" class="o" width="800" height="420" fill="#d9792b" opacity="0" style="mix-blend-mode:multiply"/>
+<rect id="pdn" width="800" height="420" fill="#0b1024" opacity="0" pointer-events="none"/>
+<rect id="pnight" class="o" width="800" height="420" fill="#060a1a" opacity="0"/>
+<g id="pbub"></g>
+<text id="pboom" x="600" y="190" font-size="34" font-weight="900" fill="#f3e3b0" text-anchor="middle" opacity="0" font-family="Noto Serif TC,serif">咚！咚！</text>
+<rect id="pflash" width="800" height="420" fill="#fffbe8" opacity="0" pointer-events="none"/>
+<g id="plabels" font-size="20" font-weight="700"><text id="lbL" x="14" y="30" fill="#1b2547" class="o">現實世界</text><text id="lbR" x="786" y="30" fill="#f3ecda" text-anchor="end" class="o">奇幻王國</text><text id="lbD" x="400" y="34" fill="#f3e3b0" text-anchor="middle" class="o" opacity="0">夢境</text></g>
+<g id="pbadge" class="o" opacity="0"><rect x="350" y="390" width="100" height="24" rx="12" fill="#c9ac66"/><text x="400" y="407" font-size="14" font-weight="700" fill="#1b2547" text-anchor="middle">雙區同臺</text></g>
+<g id="pnar" class="o" opacity="0"><rect x="300" y="52" width="200" height="30" rx="15" fill="#e48ad8"/><text x="400" y="73" font-size="16" font-weight="700" fill="#1b2547" text-anchor="middle">旁白</text></g>`;
+const WHO={"西維":["girl"],"村民甲":["v1"],"村民乙":["v2"],"村民丙":["v3"],"村民":["v1","v2","v3"],"小男孩":["boy"],"男孩":["teen"],"爸爸":["dad"],"兒子":["son"],"二人合唱":["girl","boy"],"二人":["girl","boy"]};
+// 每場的走位腳本：key 為該場劇本的第幾句（從 0 起算），只寫有變化的部分
+const V3=(a,b,c,an="")=>({v1:[a,an],v2:[b,an],v3:[c,an]});
+const PL={
+"1-1":{base:{m:"R",ch:V3(200,300,620)},p:{0:{ch:{girl:[400,"hop"]}},2:{ch:{girl:[400,"wave"]}},3:{sword:[470,"s"],ch:{girl:[300,""],...V3(440,505,560,"shake")}},5:{ch:{girl:[470,""],...V3(380,560,640,"")}},6:{sword:[495,"u"],ch:{girl:[470,"hop"]}},7:{ch:V3(380,560,640,"hop")},8:{ch:{...V3(380,560,640,""),girl:[470,""]}},9:{ch:{v2:[560,"hop"]}},10:{sword:null,vine:1,ch:{girl:[612,"climb"],v1:[560,""],v2:[660,""],v3:[700,""]}},12:{fx:"boom",egg:[540,250],ch:{girl:[520,"shake"]}},13:{ch:{girl:[520,"hop"]}},14:{vine:0,ch:{...V3(420,600,680,"hop"),girl:[520,""]},egg:[540,250]},15:{dusk:1,egg:null,ch:{girl:[400,""],...V3(300,480,560,"")}},16:{ch:{girl:[400,"wave"],...V3(300,480,560,"hop")}},17:{night:.85,ch:{girl:[400,""],...V3(300,480,560,"")}}}},
+"1-2":{base:{m:"R",ch:{girl:[400,""],...V3(250,330,560)}},p:{0:{sword:[470,"s"],ch:{girl:[400,"run"],...V3(250,330,560,"run")}},2:{ch:{v1:[380,"hop"],girl:[400,""]}},3:{sword:[495,"u"],ch:{girl:[470,"droop"],v1:[380,""]}},5:{vine:1,ch:{v2:[560,"hop"]}},6:{ch:{girl:[470,"droop"],v2:[560,""]}},7:{sword:null,ch:{girl:[400,""],...V3(250,560,660,"run")}},9:{spot:"girl",ch:V3(250,560,660,"")},10:{ch:{girl:[400,"look"]}},11:{vine:0}}},
+"2-1":{base:{m:"L",ch:{boy:[90,"look"]},book:[96,230,0]},p:{2:{ch:{boy:[200,""]},book:[222,286,0]},4:{ch:{boy:[200,"hop"]}},5:{ch:{boy:[200,""]},book:[222,286,1]},7:{m:"LR",fx:"flip",book:[222,286,1],ch:{girl:[560,""],v1:[650,""],v2:[720,""]}}}},
+"2-2":{base:{m:"LR",ch:{boy:[200,""],girl:[560,""],v1:[640,""],v2:[700,""],v3:[760,""]},book:[222,286,1]},p:{0:{eyes:1,ch:{girl:[560,"shake"],v1:[480,"run"],v2:[760,"run"],v3:[690,"shake"]}},4:{ch:{girl:[520,"look"]}},6:{lk:1,fx:"blink",ch:{boy:[236,"hop"]},book:[258,286,1]},7:{ch:{girl:[520,"wave"],boy:[236,""]}},9:{ch:{boy:[236,"hop"]}},10:{ch:{girl:[520,"hop"],v1:[620,"hop"],v2:[680,"hop"],v3:[740,"hop"],boy:[236,""]}}}},
+"2-3":{base:{m:"LR",eyes:1,lk:1,ch:{boy:[200,""],girl:[560,""],v1:[650,""],v2:[710,""]},book:[222,286,1]},p:{1:{ch:{girl:[560,"wave"]}},3:{m:"D",eyes:0,lk:0,book:null,ch:{boy:[340,""],girl:[440,""],v1:[520,""],v2:[580,""]}},5:{sword:[360,"u"],egg:[330,250],ch:{boy:[340,"hop"],girl:[440,"hop"],v1:[520,"hop"],v2:[580,"hop"]}},6:{sword:null,egg:null,ch:{boy:[340,""],girl:[440,""],v1:[520,""],v2:[580,""]}},7:{ch:{v1:[520,"hop"]}},8:{leaf:[358,282],ch:{girl:[390,""],v1:[520,""]}},10:{book:[358,288,0],leaf:[358,280]},13:{ch:{girl:[390,"hop"]}},17:{ch:{girl:[390,"hop"],boy:[340,"hop"]}},18:{m:"LR",night:.5,book:[222,290,0],leaf:[222,282],ch:{boy:[200,""],girl:[560,""],v1:[650,""],v2:[710,""]}}}},
+"3-1":{base:{m:"L",clock:1,ch:{teen:[220,"droop"],girl:[690,""]}},p:{0:{stack:1},2:{ch:{teen:[220,"shake"]}},4:{ch:{teen:[110,"look"]},book:[128,280,0],leaf:[128,272]},6:{book:[64,234,0],leaf:[64,226],ch:{teen:[220,"droop"]},night:.55}}},
+"3-2":{base:{m:"R",ch:{girl:[600,""],v1:[480,""],v2:[540,""],v3:[660,""]}},p:{0:{ch:{girl:[600,"look"],v1:[480,"look"],v2:[540,"look"],v3:[660,"look"]}},3:{fx:"dn"},5:{m:"LR",stack:1,clock:1,ch:{teen:[220,"droop"],girl:[560,"look"],v1:[480,""],v2:[620,""],v3:[680,""]}},8:{m:"R",grey:1,ch:{teen:null,v1:null,v2:null,v3:null,girl:[560,""]}},10:{ch:{girl:[680,"look"]}},11:{spot:"girl"},12:{night:.85}}},
+"4-1":{base:{m:"L",chair:1,docs:1,ch:{dad:[222,"droop"],girl:[690,""]},book:[64,234,0],leaf:[64,226]},p:{2:{ch:{son:[290,"hop"]}},3:{ch:{son:[290,""]}},5:{ch:{son:[110,"droop"]}}}},
+"4-2":{base:{m:"L",chair:1,docs:1,ch:{dad:[222,"droop"],son:[110,""]},book:[64,234,0],leaf:[64,226]},p:{0:{book:[128,286,0],leaf:[140,330],fx:"fall"},1:{leaf:[128,278],ch:{son:[110,"look"]}},2:{ch:{son:[110,""]}},4:{m:"LR",fx:"flip",book:[128,286,1],ch:{girl:[560,""],v1:[640,""],v2:[700,""]}},5:{eyes:1,lk:1},6:{ch:{v1:[640,"hop"],v2:[700,"hop"]}},7:{ch:{girl:[690,"wave"],v1:[620,""],v2:[660,""]}},8:{ch:{son:[110,"hop"]}},9:{m:"D",eyes:0,lk:0,book:null,leaf:null,vine:1,sword:[400,"u"],ch:{dad:null,son:[380,"hop"],girl:[460,"hop"],v1:[540,"hop"],v2:[660,"hop"]}},10:{vine:0,sword:null,ch:{son:[380,""],girl:[440,""],v1:[540,""],v2:[660,""]}}}},
+"4-3":{base:{m:"L",chair:1,docs:1,ch:{dad:[222,"droop"],son:[110,""]}},p:{0:{ch:{son:[296,"run"]},book:[314,284,0]},1:{ch:{son:[296,""]}},3:{book:[246,284,0]},6:{ch:{dad:[222,"look"]}},9:{book:[246,284,1],leaf:[262,262]},10:{spot:"dad"}}},
+"4-4":{base:{m:"D",ch:{dad:[330,""],son:[270,""],girl:[600,""],v1:[660,""],v2:[720,""],v3:[770,""]},leaf:[350,280]},p:{1:{ch:{girl:[430,"look"]}},2:{ch:{girl:[430,"hop"]}},4:{ch:{girl:[430,""],v1:[500,"hop"],v2:[560,"hop"],v3:[620,"hop"]}},5:{ch:{v1:[500,""],v2:[560,""],v3:[620,""]}},9:{ch:{dad:[330,"hop"],son:[270,"hop"],girl:[430,"hop"],v1:[500,"hop"],v2:[560,"hop"],v3:[620,"hop"]}},10:{ch:{dad:[330,"wave"],son:[270,"hop"],girl:[430,"wave"],v1:[500,"hop"],v2:[560,"hop"],v3:[620,"hop"]}},11:{spot:"son",ch:{son:[400,"",372],dad:[330,""],girl:[470,""],v1:[530,""],v2:[590,""],v3:[650,""]},book:[420,318,0],leaf:null},12:{book:[420,318,1]},13:{night:1}}}
+};
+const SCENES=SC.map(s=>s.id);
+const ANI={hop:"phop .5s ease-in-out infinite alternate",run:"prun .35s infinite",shake:"pshake .35s infinite",droop:"pdroop 1.6s ease-in-out infinite alternate",look:"plook 1.4s ease-in-out infinite",climb:"pclimb 1.6s ease-in-out infinite"};
+function stateAt(id,k){const P=PL[id];let s=JSON.parse(JSON.stringify(P.base));s.ch=s.ch||{};for(let i=0;i<=k;i++){const p=P.p[i];if(!p)continue;for(const[key,val]of Object.entries(p)){if(key==="ch")Object.assign(s.ch,val);else if(key==="fx"){if(i===k)s.fx=val}else s[key]=val}}if(s.fx&&P.p[k]?.fx!==s.fx)delete s.fx;return s}
+const el=id=>document.getElementById(id);
+const setO=(id,v)=>{el(id).style.opacity=v};
+const modeOf=id=>{const P=PL[id];const ms=[P.base.m,...Object.values(P.p).map(p=>p.m).filter(Boolean)];return{two:ms.includes("LR"),dream:ms.includes("D")}};
+function render(id,k){const s=stateAt(id,k),it=SC.find(x=>x.id===id).scr[k];const m=s.m;
+ setO("room",m==="L"||m==="LR"?1:0);setO("rdim",m==="L"?.72:0);setO("pdiv",m==="LR"?1:0);setO("pglowE",m==="D"?1:0);setO("lbD",m==="D"?1:0);setO("lbL",m==="L"||m==="LR"?1:0);setO("lbR",m==="D"?0:1);setO("pbadge",m==="LR"?1:0);
+ el("lbR").setAttribute("x",m==="R"?"786":"786");
+ setO("kgrey",s.grey?.45:0);setO("pdusk",s.dusk?.45:0);setO("pnight",s.night||0);
+ setO("p-eyes",s.eyes?1:0);setO("p-vine",s.vine?1:0);setO("p-clock",s.clock?1:0);setO("p-bed",s.bed?1:0);setO("p-chair",s.chair?1:0);setO("p-docs",s.docs?1:0);
+ const st=el("p-stack");st.style.opacity=s.stack?1:0;
+ // characters
+ const sp=(it[0]==="say"||it[0]==="sing")?(()=>{const w=it[1].replace(/（.*?）/g,"");if(w==="全體"||w==="全體合唱")return Object.keys(s.ch).filter(c=>s.ch[c]);return WHO[w]||[]})():[];
+ for(const c of Object.keys(H)){const g=el("c-"+c),v=s.ch[c];if(!v){g.style.opacity=0;continue}
+  const[x,a,y=340]=v;g.style.transform=`translate(${x}px,${y}px)${y>350?" scale(1.12)":""}`;g.style.opacity=(s.spot&&s.spot!==c)?.3:1;
+  const an=g.querySelector(".an");an.style.animation=ANI[a]||"";const arm=g.querySelector(".arm");arm.style.transformBox="fill-box";arm.style.transformOrigin="0 0";arm.style.animation=a==="wave"?"pwave .5s ease-in-out infinite alternate":""}
+ // props
+ const sw=el("p-sword");if(s.sword){const[x,t]=s.sword;sw.style.opacity=1;el("p-stone").style.opacity=t==="s"?1:0;sw.style.transform=t==="s"?`translate(${x}px,338px)`:`translate(${x}px,250px)`}else sw.style.opacity=0;
+ const eg=el("p-egg");if(s.egg){eg.style.opacity=1;eg.style.transform=`translate(${s.egg[0]}px,${s.egg[1]}px)`}else eg.style.opacity=0;
+ const bk=el("p-book");if(s.book){const[x,y,o]=s.book;bk.style.opacity=1;bk.style.transform=`translate(${x}px,${y}px)`;el("p-bglow").style.opacity=o?1:0;el("p-bglow").style.animation=o?"ppulse 1.4s infinite":""}else bk.style.opacity=0;
+ const lf=el("p-leaf");if(s.leaf){lf.style.opacity=1;lf.style.transform=`translate(${s.leaf[0]}px,${s.leaf[1]}px)`;el("p-leafin").style.animation=s.fx==="fall"?"pfall 1.4s ease-out":""}else lf.style.opacity=0;
+ const lk=el("p-lk");if(s.lk&&s.book){const[x,y]=s.book;lk.setAttribute("d",`M${x} ${y-14} Q${(x+600)/2} 120 560 110`);lk.style.opacity=1}else lk.style.opacity=0;
+ el("p-lid").style.animation=s.fx==="blink"?"pblink .5s 2":"";
+ const boom=el("pboom");boom.style.animation=s.fx==="boom"?"pboom .3s 6":"";boom.style.opacity=s.fx==="boom"?1:0;
+ const fl=el("pflash");fl.style.animation="none";void fl.getBBox();fl.style.animation=s.fx==="flip"?"pflash .9s ease-out":"";
+ const dn=el("pdn");dn.style.animation=s.fx==="dn"?"pdn 1.4s ease-in-out 2":"";
+ st.querySelector(".an").style.animation=(s.stack&&P0(id,k,"stack"))?"pgrow 1.6s ease-out both":"";
+ setO("pnar",it[0]==="n"?1:0);
+ // bubbles
+ el("pbub").innerHTML=sp.filter(c=>s.ch[c]).map(c=>{const[x,,y=340]=s.ch[c];const top=y-H[c]*1.3-30;return `<g><rect x="${x-16}" y="${top-22}" width="32" height="26" rx="13" fill="#f6f1e6"/><path d="M${x-5} ${top+3} l5 7 l5 -7z" fill="#f6f1e6"/><text x="${x}" y="${top-3}" font-size="17" font-weight="700" fill="#1b2547" text-anchor="middle">${it[0]==="sing"?"♪":"…"}</text></g>`}).join("");
+}
+const P0=(id,k,key)=>PL[id].p[k]&&key in PL[id].p[k];
+// player
+let si=0,k=0,timer=null,lastS=-1;$("plist").addEventListener("click",e=>{const x=e.target.closest("p[data-k]");if(!x)return;stop();k=+x.dataset.k;show()});
+const items=()=>SC[si].scr;
+const dur=it=>{const len=it[2].length;return it[0]==="d"?2800:it[0]==="sing"?Math.min(9000,Math.max(3200,it[2].split("\n").length*1600)):Math.min(6000,Math.max(2200,len*170))};
+function caption(){const s=SC[si],it=items()[k],mo=modeOf(s.id);let n=0;for(let i=0;i<=k;i++)if(items()[i][0]!=="d")n++;
+ $("phd").innerHTML=`<b>第${"一二三四"[s.a-1]}幕第${s.id.split("-")[1]}場『${esc(s.t)}』</b>${mo.two?'<span class="badge b2">雙區</span>':'<span class="badge b1">單區</span>'}${mo.dream?'<span class="badge bd">夢境</span>':""}<span>${k+1} / ${items().length}</span>`;
+ const[kd,w,t]=it;$("pline").innerHTML=kd==="d"?`<span class="sd">（${esc(t)}）</span>`:`${n}. <span class="who${kd==="n"?" nar":""}">${esc(w)}</span>${kd==="sing"?`<span class="ly">${esc(t).replace(/\n/g,"<br>")}</span>`:esc(t)}`;
+ $("pbar").style.width=((k+1)/items().length*100)+"%";
+ if(lastS!==si){lastS=si;let m=0;$("plist").innerHTML=items().map(([kd,w,t],i)=>kd==="d"?`<p data-k="${i}" class="sd">（${esc(t)}）</p>`:`<p data-k="${i}">${++m}. <span class="who${kd==="n"?" nar":""}">${esc(w)}：</span>${kd==="sing"?`<span class="ly">${esc(t).replace(/\n/g,"<br>")}</span>`:esc(t)}</p>`).join("")}
+ const L=$("plist");L.querySelectorAll("p").forEach(x=>x.classList.toggle("on",+x.dataset.k===k));const on=L.querySelector(".on");if(on&&L.offsetParent)L.scrollTop=on.offsetTop-L.clientHeight/3;
+ $("psc").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.s===s.id))}
+function show(){render(SC[si].id,k);caption()}
+function step(d){k+=d;if(k>=items().length){if(si<SC.length-1&&(d>0)){if(timer&&!$("pcont").checked){stop();k=items().length-1;return}si++;k=0}else{k=items().length-1;stop()}}if(k<0){if(si>0){si--;k=items().length-1}else k=0}show()}
+function tick(){timer=setTimeout(()=>{step(1);if(timer)tick()},dur(items()[k]))}
+const stop=()=>{clearTimeout(timer);timer=null;$("pplay").textContent="▶ 播放"};
+$("pplay").onclick=()=>{if(timer)return stop();$("pplay").textContent="❚❚ 暫停";tick()};
+$("pprev").onclick=()=>{stop();step(-1)};$("pnext").onclick=()=>{stop();step(1)};
+const goScene=id=>{stop();si=SCENES.indexOf(id);k=0;show()};
+$("psc").innerHTML=ACTS.map(a=>`<div><div class="ac">第${"一二三四"[a.n-1]}幕｜${a.title}</div>${SC.filter(s=>s.a===a.n).map(s=>{const mo=modeOf(s.id);return `<button data-s="${s.id}"><span>${s.id.split("-")[1]}. ${esc(s.t)}</span>${mo.two?'<span class="badge b2">雙區</span>':mo.dream?'<span class="badge bd">夢境</span>':""}</button>`}).join("")}</div>`).join("");
+$("psc").addEventListener("click",e=>{const b=e.target.closest("button");if(b)goScene(b.dataset.s)});
+svg.setAttribute("tabindex","0");svg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stop();step(1)}if(e.key==="ArrowLeft"){stop();step(-1)}});
+let tx=null;svg.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});svg.addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40){stop();step(d<0?1:-1)}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-play]");if(!a)return;e.preventDefault();goScene(a.dataset.play);$("play").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+show();
+}
+/* music */
+{
+const RC={"西維":"#b8893a","西維獨唱":"#b8893a","村民":"#4f6b5e","小男孩":"#2b4a8a","男孩":"#2b4a8a","爸爸":"#7a5230","爸爸口白":"#7a5230","兒子":"#c0662b"};
+const GRP=["全體","全體合唱","二人合唱","二人"];
+$("rolekey").innerHTML=[["西維","#b8893a"],["村民","#4f6b5e"],["小男孩／男孩","#2b4a8a"],["爸爸","#7a5230"],["兒子","#c0662b"],["合唱／全體","linear-gradient(90deg,#b8893a,#2b4a8a)"]].map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")+"<span>斜體：舞臺指示</span>";
+const sceneName=id=>{const s=SC.find(x=>x.id===id);return `${id} ${s?s.t:""}`};
+$("songlist").innerHTML=SONGS.map((g,i)=>`<details class="song" id="song-${g.id}" style="--sc:${ACTS[g.act-1].color}" ${i===0?"open":""}><summary><span class="th ${g.theme}">旋律 ${g.theme}</span><span class="k">第${"一二三四"[g.act-1]}幕・${g.kind}</span><h3>${g.title}</h3></summary>
+<div class="sb"><dl><div><dt>曲風</dt><dd>${g.style}</dd></div><div><dt>戲劇功能</dt><dd>${g.func}</dd></div><div><dt>演唱角色</dt><dd>${g.singers}</dd></div><div><dt>表演構想</dt><dd>${g.idea}</dd></div><div><dt>對應場次</dt><dd>${g.scenes.map(id=>`<a href="#scene-${id}">${sceneName(id)}</a>`).join("")}</dd></div></dl>
+<div class="lyr">${g.b.map(([w,t])=>w==="d"?`<p class="dir">（${t.replace(/^（|）$/g,"")}）</p>`:`<span class="who${GRP.includes(w)?" grp":""}" style="background:${RC[w]||"#1b2547"}">${w}</span><div class="ln" style="--rc:${RC[w]||"#c9ac66"}">${t}</div>`).join("")}</div></div></details>`).join("");
+// flow
+const F=[["A",["開場曲〈又是一天大冒險〉→ 疲乏的再現","","","冒險舞重現"]],["B",["","主題曲〈下一頁，下一夜〉→ 約定歌","等待的變奏〈遙遠的下一頁〉","記憶再現 → 終曲〈下一頁，我們明天見〉"]]];
+const EM=["興奮 → 厭倦","好奇 → 友誼","思念 → 失落","重逢 → 希望"];
+let fh='<div class="fh blank" style="background:var(--navy2)"></div>'+ACTS.map(a=>`<div class="fh" data-o="${(a.n-1)*10}" style="background:${a.color}">第${a.n}幕｜${a.title}</div>`).join("");
+F.forEach(([t,c])=>{fh+=`<div class="fl">旋律 ${t}</div>`+c.map((x,k)=>`<div class="f${t}${x?"":" empty"}${(t==="B"&&(k===1||k===3))?" key":""}" data-l="第${k+1}幕・旋律 ${t}" data-o="${k*10+(t==="A"?1:2)}">${x||'<span style="color:var(--soft)">—</span>'}</div>`).join("")});
+fh+='<div class="fl">情感</div>'+EM.map((e,k)=>`<div data-l="第${k+1}幕・情感" data-o="${k*10+3}">${e}</div>`).join("");
+$("flow").innerHTML=fh;
+const mq2=matchMedia("(max-width:760px)");const fo=()=>$("flow").querySelectorAll("[data-o]").forEach(x=>x.style.order=mq2.matches?x.dataset.o:"");
+fo();mq2.addEventListener?.("change",fo);
+// words
+const W=[["下一頁",["反覆的冒險","閱讀與相遇","讀不完的課本","重新開啟的故事"]],["下一夜",["一天的結束","共同的夢境","無人赴約的夢","跨越世代的冒險"]],["明天見",["日常的道別","友誼的約定","遙遙無期的等待","對未來的期待"]]];
+$("words").innerHTML='<div class="wh"></div>'+ACTS.map(a=>`<div class="wh" style="color:${a.color}">第${"一二三四"[a.n-1]}幕</div>`).join("")+W.map(([w,c])=>`<div class="wl">${w}</div>`+c.map((x,k)=>`<div class="c${k+1}">${x}</div>`).join("")).join("")+'<div class="wl" style="background:var(--green);color:#fff">情感</div>'+["興奮到疲乏","好奇、歡樂","思念、失落","重逢、希望"].map(x=>`<div class="em">${x}</div>`).join("");
+}
+/* cross links: scene <-> song */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#scene-"],a[href^="#song-"]');if(!a)return;const id=a.getAttribute("href").slice(1);const el=document.getElementById(id);if(!el)return;e.preventDefault();
+ if(id.startsWith("scene-")){showTab(+id.split("-")[1])}
+ el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});try{history.replaceState(null,"","#"+id)}catch(_){}});
+/* nav highlight */
+const links=[...document.querySelectorAll("#navlinks a")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>{const on=l.getAttribute("href")==="#"+en.target.id;l.classList.toggle("on",on);if(on){const c=l.parentElement;c.scrollTo({left:l.offsetLeft-c.clientWidth/2+l.offsetWidth/2,behavior:"smooth"})}})}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section.band").forEach(s=>io.observe(s));
+
+showTab(st.tab||1);
+document.querySelector("#grp"+(st.tab||1)+" .scene")?.setAttribute("open","");
+}
+</script>
+</body>
+</html>
