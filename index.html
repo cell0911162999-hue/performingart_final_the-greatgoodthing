@@ -84,7 +84,7 @@ nav.top .links a b{color:var(--gold);margin-right:4px;font-weight:700}
       <p>一齣關於閱讀、夢境、童心與時間的四幕音樂劇。這個頁面整理創作理念、劇本初稿、原創歌詞與音樂設計，讓編劇、演員與作曲的同學在同一份藍圖上討論、排練。</p>
       <div class="status"><span>目前階段：創作討論中，尚未定稿</span><span>形式：四幕音樂劇・約 5 分鐘</span><span>劇名：暫定</span></div>
       <p style="margin:18px 0 0"><a href="https://docs.google.com/document/d/1z0vet4oy_GypM9_SiTnjEkkYLQ-U7EeRbEBVyr-5VAc/edit?usp=drivesdk" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:10px;background:#c9ac66;color:#1b2547;font-weight:700;text-decoration:none">開啟劇本共編文件（Google 文件）→</a></p>
-      <div class="legend">內容標示：<span class="tag t-set">故事設定</span><span class="tag t-prop">創作提案</span><span class="tag t-draft">創作初稿</span><span class="tag t-todo">待小組討論</span></div>
+      <div class="legend">內容標示：<span class="tag t-set">故事設定</span><span class="tag t-prop">創作提案</span><span class="tag t-draft">創作初稿</span></div>
     </div>
     <svg viewBox="0 0 520 440" role="img" aria-label="夜空中的一雙眼睛俯看一本打開的故事書與書頁上的小王國">
       <g fill="#f3e3b0">
@@ -162,7 +162,6 @@ nav.top .links a b{color:var(--gold);margin-right:4px;font-weight:700}
         <li><b>長大後的小男孩（爸爸）</b>　在現實中失去冒險之心</li>
         <li><b>爸爸的兒子</b>　重新翻開故事書的新讀者</li>
       </ul>
-      <p style="font-size:14px;color:var(--soft);margin:8px 0 0">角色姓名：<span class="tag t-todo">待小組討論</span></p>
       <h3>故事空間</h3>
       <div class="chips"><span>奇幻王國</span><span>現實世界</span><span>夢境</span></div>
     </div>
@@ -473,15 +472,6 @@ nav.top .links a b{color:var(--gold);margin-right:4px;font-weight:700}
   <h3 style="font-size:21px;margin-bottom:6px">原創歌詞</h3>
   <div class="rolekey" id="rolekey"></div>
   <div id="songlist"></div>
-  <div class="todo2"><h3>待小組討論</h3><ul>
-    <li>依旋律、編舞與排練時間，挑選各曲實際演唱的段落，讓全劇維持在約 5 分鐘。</li>
-    <li>旋律 A、B 的作曲：「下一頁」與「下一夜」是否使用同一句旋律。</li>
-    <li>石中劍、魔豆藤蔓、巨人與金蛋的道具和舞蹈呈現方式。</li>
-    <li>第三幕分割舞臺時，男孩與西維的段落如何交錯、是否同時演唱。</li>
-    <li>第四幕爸爸接唱約定歌的方式：清唱或有伴奏、音樂停頓多久。</li>
-    <li>結尾面向觀眾的提問由誰說、燈光與定格的時間點。</li>
-    <li>樂器編制與現場或錄音伴奏。</li>
-  </ul></div>
 </div></section>
 
 <style>
@@ -516,7 +506,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .toast.on{opacity:1}
 .actgroup h3.ah{display:none;font-size:22px;margin:16px 0 10px}
 </style>
-<footer><div class="wrap"><span>課程名稱：劇場遊戲期末展演－繪聲繪影<br>《下一頁，我們明天見》（暫定）改編自《天大好事》・小組討論用，尚未定稿</span><span style="text-align:end">版本：v1.20<br>更新日期：2026-12-21</span></div></footer>
+<footer><div class="wrap"><span>課程名稱：劇場遊戲期末展演－繪聲繪影<br>《下一頁，我們明天見》（暫定）改編自《天大好事》・小組討論用，尚未定稿</span><span style="text-align:end">版本：v1.21<br>更新日期：2026-12-22</span></div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
   <div class="mbox">
@@ -656,7 +646,7 @@ $("symcards").innerHTML=SYM.map(([n,m,ic],i)=>`<li><svg viewBox="0 0 48 48" aria
 /* export */
 let fmt="md";
 function build(){const md=fmt==="md",H=(l,s)=>md?`${"#".repeat(l)} ${s}`:(l<=2?`【${s}】`:`■ ${s}`),B=s=>md?`**${s}**`:s,L=s=>`- ${s}`;
- const o=[];o.push(H(1,"《天大好事》改編故事創作企劃"),"","（創作討論階段，尚未定稿。標示：［故事設定］已確立；［創作初稿］暫定；［待小組討論］未決定）","");
+ const o=[];o.push(H(1,"《天大好事》改編故事創作企劃"),"","（創作討論階段，尚未定稿。標示：［故事設定］已確立；［創作初稿］暫定）","");
  o.push(H(2,"01 故事概述"),L("故事底本：《天大好事》"),L("參考文本：The Great Good Thing，美國作家羅德里克・湯利（Roderick Townley）著；Atheneum Books for Young Readers（Simon & Schuster 旗下），《Sylvie Cycle》首作；2001 年 5 月初版；後設奇幻青少年小說"),L("故事形式：四幕劇"),L("故事類型：奇幻、成長、親情"),L("核心主題：閱讀、想像力、童心、成長與希望"),L("敘事手法：雙線敘事（現實世界 × 奇幻王國）"),L("核心意象：故事書、天空中的眼睛"),L("核心問題：長大以後，我們是否還能保有一顆對世界充滿好奇、願意想像，也願意冒險的心？"),"",B("故事簡介"),"故事透過奇幻王國與現實世界的交會，描繪一個小男孩從童年、求學到成年，逐漸失去好奇心與想像力，最終藉由自己的兒子重新尋回閱讀的樂趣、冒險的勇氣與對生命的期待。","",B("主要角色"),...["西維公主（王國裡的女孩）","王國村民","小男孩","長大後的小男孩（爸爸）","爸爸的兒子"].map(L),"",B("故事空間"),...["奇幻王國","現實世界","夢境"].map(L),"");
  o.push(H(2,"02 創作理念（創作提案）"),L("劇名：《下一頁，我們明天見》——改編自《天大好事》的後設童話音樂劇（暫定）"),L("下一頁：書中的世界、閱讀、未知的故事"),L("下一夜：夢中的世界、想像力、跨越現實的相遇"),L("明天見：友誼的約定、時間的流逝，以及對未來的期待"),"","核心概念：西維已經經歷過所有童話裡的冒險，卻從來沒有探索過童話之外的世界。讀者的出現，成為她真正無法預料的大冒險。","",L("互文性・冒險一：石中劍——村民輪流拔劍，使盡全力卻無法拔出。西維自信地走上前，輕鬆拔出寶劍，村民歡呼。"),L("互文性・冒險二：傑克與魔豆——西維爬上魔豆藤蔓，遇見巨人，透過閃躲、奔跑及誇張的肢體動作，最後帶著金蛋回到王國。"),L("後設結尾：兒子拿著故事書走向舞臺前方，面向觀眾：「那麼，你的下一頁呢？」全體定格，燈光熄滅。"),"",L("演出時間：第一幕 50 秒、第二幕 70 秒、第三幕 65 秒、第四幕 100 秒、彈性 15 秒，合計 300 秒"),"");
  o.push(H(2,"02 四幕故事架構"));ACTS.forEach(a=>{o.push(H(3,`第${a.n}幕｜${a.title}（${a.phase}）`),a.text.replace(/\n/g,"\n\n"),"",L("主要場景："+a.scene),L("核心事件："+a.event),L("主要衝突："+CF[a.n-1][0]),L("情緒變化："+a.mood),L("敘事功能："+CF[a.n-1][1]),"")});

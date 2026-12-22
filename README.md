@@ -4,7 +4,7 @@
 
 - 正式網站：https://cell0911162999-hue.github.io/performingart_final_the-greatgoodthing/
 - 劇本共編（Google 文件）：https://docs.google.com/document/d/1z0vet4oy_GypM9_SiTnjEkkYLQ-U7EeRbEBVyr-5VAc/edit?usp=drivesdk
-- 目前版本：v1.20（版本紀錄見 [CHANGELOG.md](CHANGELOG.md)）
+- 目前版本：v1.21（版本紀錄見 [CHANGELOG.md](CHANGELOG.md)）
 
 ## 網站內容
 
